@@ -188,16 +188,16 @@
       type = Math.random() < 0.5 ? 'crystalA' : 'crystalB';
       depth = 0.82 + Math.random() * 0.55;
       size = 15 + Math.random() * 14;
-    } else if (roll < 0.92) {
+    } else if (roll < 0.89) {
       // Soft foreground camera bokeh puff
       type = 'bokeh';
       depth = 1.2 + Math.random() * 0.5;
       size = 18 + Math.random() * 14;
     } else {
-      // Twinkling diamond frost & holiday gold sparkles
-      type = Math.random() < 0.42 ? 'sparkleGold' : 'sparkleIce';
+      // Twinkling New Year champagne-gold & winter diamond frost sparkles
+      type = Math.random() < 0.60 ? 'sparkleGold' : 'sparkleIce';
       depth = 0.65 + Math.random() * 0.5;
-      size = 12 + Math.random() * 8;
+      size = 12 + Math.random() * 9;
     }
 
     return {
