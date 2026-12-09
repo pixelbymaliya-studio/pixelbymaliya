@@ -6,6 +6,13 @@
     var target = window.location.pathname.replace(/\/index\.html$/, '/') + window.location.search + window.location.hash;
     window.location.replace(target);
   }
+  (function () {
+    var q = new URLSearchParams(window.location.search).get('holiday');
+    var now = new Date(), m = now.getMonth(), d = now.getDate();
+    var active = q === '1' ? true : (q === '0' ? false : (m === 11 || (m === 0 && d <= 7)));
+    window.PIXEL_HOLIDAY_ACTIVE = active;
+    if (active) document.documentElement.classList.add('pixel-holiday-active');
+  })();
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -177,7 +184,7 @@
   </script>
 
   <!-- Compiled Tailwind CSS & Custom Theme Bundle -->
-  <link rel="stylesheet" href="tailwind.min.css?v=xmas30" />
+  <link rel="stylesheet" href="tailwind.min.css?v=xmas32" />
   <!-- Light Cinematic Hero Critical Styles (Inlined for 0ms network delay) -->
   <style id="cinematic-hero-light-styles">
 /* ==========================================================================
@@ -844,7 +851,7 @@
       <div>
         <div class="font-display font-extrabold text-sm sm:text-base leading-tight text-slate-900 flex items-center gap-1.5">
           <span>Pixel by <span class="hero-gradient-violet">Maliya</span></span>
-          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-[9px] font-extrabold uppercase tracking-wide" title="Merry Christmas 2026 &amp; Happy New Year 2027!">🎄 2026–27</span>
+          <span class="holiday-only hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-[9px] font-extrabold uppercase tracking-wide" title="Merry Christmas 2026 &amp; Happy New Year 2027!">🎄 2026–27</span>
         </div>
         <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500 tracking-wide">Creative Studio &amp; Custom Software</p>
       </div>
@@ -965,8 +972,8 @@
         <!-- Left Column: Studio Headline, Narrative & Primary Actions -->
         <div class="lg:col-span-6 text-center lg:text-left">
 
-          <!-- Festive Welcome & Merry Christmas 2026 Ribbon -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3">
+          <!-- Festive Welcome & Merry Christmas 2026 Ribbon (Holiday Window Only) -->
+          <div class="holiday-only flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3">
             <div class="xmas-welcome-strip">
               <span class="xmas-badge"><span>🎄</span> Merry Christmas &amp; Happy 2027</span>
               <span class="xmas-welcome-text">Welcome! ✨</span>
@@ -988,18 +995,18 @@
                 <span class="beacon-pulse-ping"></span>
                 <span class="beacon-pulse-dot"></span>
               </span>
-              <span>SRI LANKA'S PREMIER DIGITAL &amp; SOFTWARE STUDIO</span>
+              <span>GLOBAL DIGITAL ENGINEERING &amp; SOFTWARE STUDIO</span>
             </div>
           </div>
 
           <!-- Headline (Flawless Typography & Line Breaking) -->
           <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.15] font-extrabold text-slate-900 mb-4 tracking-tight">
-            Web Design, <span class="hero-gradient-violet">POS Systems</span> &amp;<br class="hidden sm:inline" /> <span class="hero-gradient-emerald">Custom Software in Sri Lanka</span>
+            Web Design, <span class="hero-gradient-violet">POS Systems</span> &amp;<br class="hidden sm:inline" /> <span class="hero-gradient-emerald">Custom Software Solutions</span>
           </h1>
 
           <!-- Supporting Text -->
           <p class="text-slate-600 text-sm sm:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 mb-6 font-normal leading-relaxed">
-            Modern websites, business software, POS systems and creative solutions built for Sri Lankan businesses.
+            Modern websites, enterprise software, universal POS systems, and creative solutions engineered for ambitious businesses worldwide.
           </p>
 
           <!-- Primary CTAs (High Visibility Above the Fold) -->
@@ -1134,7 +1141,7 @@
                     </div>
                     <div class="code-line">
                       <span class="line-no">2</span>
-                      <span><span class="token-comment">// Merry Christmas 2026 &amp; Happy New Year 2027! 🎄🎆</span></span>
+                      <span><span class="token-comment"><span class="holiday-only">// Merry Christmas 2026 &amp; Happy New Year 2027! 🎄🎆</span><span class="normal-only">// Pixel by Maliya — Global Web &amp; POS Engineering</span></span></span>
                     </div>
                     <div class="code-line">
                       <span class="line-no">3</span>
@@ -1142,7 +1149,7 @@
                     </div>
                     <div class="code-line">
                       <span class="line-no">4</span>
-                      <span>&nbsp;&nbsp;<span class="token-prop">seasonGreeting</span>: <span class="token-str">'Merry Christmas &amp; Happy 2027 ✨'</span>,</span>
+                      <span>&nbsp;&nbsp;<span class="token-prop"><span class="holiday-only">seasonGreeting</span><span class="normal-only">releaseMode</span></span>: <span class="token-str"><span class="holiday-only">'Merry Christmas &amp; Happy 2027 ✨'</span><span class="normal-only">'Global Enterprise v2.4'</span></span>,</span>
                     </div>
                     <div class="code-line">
                       <span class="line-no">5</span>
@@ -1154,7 +1161,7 @@
                     </div>
                     <div class="code-line">
                       <span class="line-no">7</span>
-                      <span>&nbsp;&nbsp;<span class="token-prop">holidayStatus</span>: <span class="token-str">'festive-ready'</span></span>
+                      <span>&nbsp;&nbsp;<span class="token-prop">globalStatus</span>: <span class="token-str"><span class="holiday-only">'festive-ready'</span><span class="normal-only">'multi-currency'</span></span></span>
                     </div>
                     <div class="code-line">
                       <span class="line-no">8</span>
@@ -1485,7 +1492,7 @@
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-white hover:border-emerald-300 transition-all shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
                 <div class="flex items-center gap-2 font-bold text-slate-800 mb-0.5">
                   <i class="fas fa-book-bookmark text-emerald-600"></i>
-                  <span>Smart ණය පොත (Credit Ledger)</span>
+                  <span>Smart Credit Ledger</span>
                 </div>
                 <p class="text-[11px] text-slate-500 leading-tight">Credit limits, overdue aging &amp; SMS reminders sent under YOUR Business Name.</p>
               </div>
@@ -1634,7 +1641,7 @@
                     📱 QR [F4]
                   </div>
                   <div class="py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 cursor-pointer hover:bg-amber-100 transition-colors">
-                    📋 ණය [F5]
+                    📋 Credit [F5]
                   </div>
                 </div>
 
@@ -1802,10 +1809,15 @@
                     </div>
 
                     <!-- Phone Promo Banner -->
-                    <div class="p-3 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 text-white mb-3 shadow-sm">
+                    <div class="holiday-only p-3 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 text-white mb-3 shadow-sm">
                       <span class="text-[9px] font-bold uppercase tracking-wider text-amber-200">🎄✨ Year-End &amp; 2027 Sale</span>
                       <div class="text-xs font-extrabold mt-0.5">Festive 25% Off Today</div>
                       <span class="inline-block mt-2 px-2 py-0.5 rounded-md bg-white/20 text-[9px] font-bold">Use Code: FESTIVE27</span>
+                    </div>
+                    <div class="normal-only p-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 text-white mb-3 shadow-sm">
+                      <span class="text-[9px] font-bold uppercase tracking-wider text-indigo-100">⚡ Limited Time Offer</span>
+                      <div class="text-xs font-extrabold mt-0.5">New Launch 20% Off</div>
+                      <span class="inline-block mt-2 px-2 py-0.5 rounded-md bg-white/20 text-[9px] font-bold">Use Code: PIXEL20</span>
                     </div>
 
                     <!-- Sample Products / Modules -->
@@ -2674,10 +2686,10 @@
         <div class="lg:col-span-8">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-emerald-400 text-xs font-bold border border-white/10">
-              <i class="fas fa-map-marker-alt"></i>
-              <span>SRI LANKAN DIGITAL &amp; SOFTWARE STUDIO</span>
+              <i class="fas fa-globe"></i>
+              <span>GLOBAL DIGITAL &amp; SOFTWARE STUDIO</span>
             </div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/20 text-amber-200 text-xs font-bold border border-red-400/30">
+            <div class="holiday-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/20 text-amber-200 text-xs font-bold border border-red-400/30">
               <span>🎄✨</span>
               <span>Merry Christmas &amp; Happy 2027</span>
             </div>
@@ -2686,14 +2698,14 @@
             About Pixel by Maliya
           </h2>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-            Pixel by Maliya is a Sri Lankan digital and software studio providing modern <a href="web-design/" class="text-white font-semibold underline decoration-indigo-400 hover:text-indigo-300 transition-colors">Web Development</a>, Universal <a href="pos-systems/" class="text-emerald-300 font-semibold underline decoration-emerald-400 hover:text-emerald-200 transition-colors">POS Systems</a>, <a href="custom-software/" class="text-cyan-300 font-semibold underline decoration-cyan-400 hover:text-cyan-200 transition-colors">Custom Business Software</a>, and Corporate Brand Identity.
+            Pixel by Maliya is a global digital engineering and software studio delivering high-performance <a href="web-design/" class="text-white font-semibold underline decoration-indigo-400 hover:text-indigo-300 transition-colors">Web Development</a>, Universal <a href="pos-systems/" class="text-emerald-300 font-semibold underline decoration-emerald-400 hover:text-emerald-200 transition-colors">POS Systems</a>, <a href="custom-software/" class="text-cyan-300 font-semibold underline decoration-cyan-400 hover:text-cyan-200 transition-colors">Custom Business Software</a>, and Corporate Brand Identity.
           </p>
           <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300 mb-5">
             <a href="web-design/" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors text-white">Web Development</a>
             <a href="pos-systems/" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors text-white">Universal POS</a>
             <a href="custom-software/" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors text-white">Custom Software &amp; DMS</a>
             <span class="px-2.5 py-1 rounded-lg bg-white/10 text-slate-300">Brand Identity &amp; Print</span>
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Islandwide Availability &amp; Remote Onboarding</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Worldwide Remote Delivery &amp; Support</span>
           </div>
           <p class="text-xs text-slate-400">
             Providing tailored software and creative solutions across Colombo, Gampaha, Kandy, Galle, Kurunegala, and all 25 districts of Sri Lanka.
@@ -3016,15 +3028,22 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       
       <div class="text-center mb-14 reveal">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-700 mb-3 shadow-sm">
+        <div class="holiday-only inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-700 mb-3 shadow-sm">
           <span>🎄✨</span>
           <span>SEASON'S GREETINGS · 2026 – 2027</span>
         </div>
+        <div class="normal-only inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700 mb-3 shadow-sm">
+          <span>🚀</span>
+          <span>LET'S BUILD TOGETHER · GLOBAL STUDIO</span>
+        </div>
         <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-          Ready to Start Your Festive Project?
+          Ready to Start Your <span class="holiday-only">Festive </span>Project?
         </h2>
-        <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto font-medium">
-          Wishing you a Merry Christmas 2026 &amp; a prosperous Happy New Year 2027! Whether you need a new website, brand package, or Cloud POS installation for the new year ahead, let's make it happen.
+        <p class="holiday-only text-slate-600 text-base sm:text-lg max-w-xl mx-auto font-medium">
+          Wishing you a Merry Christmas 2026 &amp; a prosperous Happy New Year 2027! Whether you need a new website, brand package, or Cloud POS installation anywhere in the world, let's make it happen.
+        </p>
+        <p class="normal-only text-slate-600 text-base sm:text-lg max-w-xl mx-auto font-medium">
+          Whether you need a high-converting website, bespoke software, or universal Cloud POS deployment anywhere in the world, let's build it together.
         </p>
       </div>
 
@@ -3128,7 +3147,7 @@
           </picture>
         </a>
         <span class="font-display font-bold text-slate-900">&copy; 2026 Pixel by Maliya.</span>
-        <span>All rights reserved. <span class="text-emerald-700 font-semibold">🎄 Merry Christmas &amp; Happy 2027!</span></span>
+        <span>All rights reserved. <span class="holiday-only text-emerald-700 font-semibold">🎄 Merry Christmas &amp; Happy 2027!</span></span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 font-semibold text-slate-600">
         <a href="#hero" class="hover:text-slate-900">Home</a>
@@ -3165,7 +3184,7 @@
 
 
   <!-- ================= FESTIVE WELCOME & MERRY CHRISTMAS 2026 MODAL ================= -->
-  <div id="xmas-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="xmas-modal-title" class="fixed inset-0 z-[150] hidden items-center justify-center p-4" onclick="window.closeXmasWelcome && window.closeXmasWelcome(event)">
+  <div id="xmas-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="xmas-modal-title" class="holiday-only fixed inset-0 z-[150] hidden items-center justify-center p-4" onclick="window.closeXmasWelcome && window.closeXmasWelcome(event)">
     <div class="xmas-modal-card max-w-md w-full">
       <div class="xmas-modal-ribbon px-6 pt-7 pb-6 text-center text-white">
         <button type="button" data-close-xmas="1" onclick="window.closeXmasWelcome && window.closeXmasWelcome()" aria-label="Close Christmas Welcome" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer">
@@ -3173,7 +3192,7 @@
         </button>
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-amber-200 text-[11px] font-extrabold uppercase tracking-wider mb-3">
           <span>❄️</span>
-          <span>Season's Greetings · 2026–2027</span>
+          <span>Season's Greetings · Global Studio</span>
         </div>
         <div class="text-4xl mb-2" aria-hidden="true">🎄✨🎆</div>
         <h2 id="xmas-modal-title" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
@@ -3186,7 +3205,7 @@
 
       <div class="p-6 text-center space-y-4">
         <p class="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
-          Ayubowan! May this Christmas &amp; New Year 2027 bring joy, success, and fresh digital growth to your business. Explore our Websites, Smart POS Systems, Custom Software &amp; Festive Apparel!
+          Welcome! May this Christmas &amp; New Year 2027 bring joy, success, and fresh digital growth to your business worldwide. Explore our Websites, Smart POS Systems, Custom Software &amp; Custom Apparel!
         </p>
 
         <div class="grid grid-cols-2 gap-2.5 text-left">
@@ -3224,7 +3243,7 @@
   <!-- Light Cinematic Hero Animation & Interactive Engine -->
   <script defer src="js/cinematic-hero-light.js?v=xmas27"></script>
   <!-- Christmas 2026 Luxury Snow & Festive Welcome Engine -->
-  <script defer src="js/premium-snow.js?v=xmas29"></script>
-  <script defer src="js/christmas-theme.js?v=xmas29"></script>
+  <script defer src="js/premium-snow.js?v=xmas32"></script>
+  <script defer src="js/christmas-theme.js?v=xmas32"></script>
 </body>
 </html>

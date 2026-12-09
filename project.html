@@ -2,6 +2,15 @@
 <html lang="en" class="scroll-smooth">
 
 <head>
+  <script>
+  (function () {
+    var q = new URLSearchParams(window.location.search).get('holiday');
+    var now = new Date(), m = now.getMonth(), d = now.getDate();
+    var active = q === '1' ? true : (q === '0' ? false : (m === 11 || (m === 0 && d <= 7)));
+    window.PIXEL_HOLIDAY_ACTIVE = active;
+    if (active) document.documentElement.classList.add('pixel-holiday-active');
+  })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Selected Work &amp; Portfolio | Pixel by Maliya Sri Lanka</title>
@@ -57,7 +66,7 @@
   <!-- Fonts & Icons -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="tailwind.min.css?v=xmas30" />
+  <link rel="stylesheet" href="tailwind.min.css?v=xmas32" />
 
   <!-- Scoped Light Portfolio Styles (Inlined for 0ms network latency) -->
   <style id="portfolio-light-styles">
@@ -508,7 +517,7 @@ body.portfolio-light-body {
       </div>
       <div>
         <div class="font-display font-extrabold text-sm sm:text-base leading-tight text-slate-900">
-          <span>Pixel by <span class="portfolio-gradient-violet">Maliya</span></span> <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-[9px] font-extrabold uppercase tracking-wide" title="Merry Christmas 2026 &amp; Happy New Year 2027!">🎄 2026–27</span>
+          <span>Pixel by <span class="portfolio-gradient-violet">Maliya</span></span> <span class="holiday-only hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-[9px] font-extrabold uppercase tracking-wide" title="Merry Christmas 2026 &amp; Happy New Year 2027!">🎄 2026–27</span>
         </div>
         <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500 tracking-wide">Creative Studio &amp; Custom Software</p>
       </div>
@@ -596,7 +605,7 @@ body.portfolio-light-body {
       <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-4">
         <div class="studio-pill-portfolio">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Selected Work &amp; Case Studies</span></div><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold shadow-xs"><span>🎄✨</span><span>Merry Christmas &amp; Happy 2027 · Welcome!</span>
+          <span>Selected Work &amp; Case Studies</span></div><div class="holiday-only inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold shadow-xs"><span>🎄✨</span><span>Merry Christmas &amp; Happy 2027 · Welcome!</span>
         </div>
       </div>
 
@@ -878,10 +887,10 @@ body.portfolio-light-body {
 
     <article class="portfolio-card-light" data-id="97VIYHbxnEbjDwlShRaR" data-type="graphic" data-category="social-media">
       <!-- Media Area -->
-      <div class="card-media-box aspect-[4/3]" style="aspect-ratio: 4/3;" onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/13XCDy5/3.jpg&quot;,&quot;https://i.ibb.co/Mykxrysx/4.jpg&quot;,&quot;https://i.ibb.co/S4ddDvBZ/5.jpg&quot;,&quot;https://i.ibb.co/gLWk34dj/7.jpg&quot;,&quot;https://i.ibb.co/rG7gb4j2/8.jpg&quot;,&quot;https://i.ibb.co/m5p2XBrT/9.jpg&quot;], 'Healthy Bites Mawanella වෙනුවෙන් කරපු අලුත්ම Social Media Design Set එක 🥗✨')">
+      <div class="card-media-box aspect-[4/3]" style="aspect-ratio: 4/3;" onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/13XCDy5/3.jpg&quot;,&quot;https://i.ibb.co/Mykxrysx/4.jpg&quot;,&quot;https://i.ibb.co/S4ddDvBZ/5.jpg&quot;,&quot;https://i.ibb.co/gLWk34dj/7.jpg&quot;,&quot;https://i.ibb.co/rG7gb4j2/8.jpg&quot;,&quot;https://i.ibb.co/m5p2XBrT/9.jpg&quot;], 'Healthy Bites — Fresh Salad Social Media Design Series 🥗✨')">
         <img 
           src="https://i.ibb.co/13XCDy5/3.jpg" 
-          alt="Healthy Bites Mawanella වෙනුවෙන් කරපු අලුත්ම Social Media Design Set එක 🥗✨" 
+          alt="Healthy Bites — Fresh Salad Social Media Design Series 🥗✨" 
           fetchpriority="high"
           class="card-media-img"
           onerror="this.onerror=null; this.src='logo.png'; this.classList.add('p-8', 'object-contain');"
@@ -905,13 +914,13 @@ body.portfolio-light-body {
           
         </div>
 
-        <h3 class="card-title-text" title="Healthy Bites Mawanella වෙනුවෙන් කරපු අලුත්ම Social Media Design Set එක 🥗✨">
-          Healthy Bites Mawanella වෙනුවෙන් කරපු අලුත්ම Social Media Design Set එක 🥗✨
+        <h3 class="card-title-text" title="Healthy Bites — Fresh Salad Social Media Design Series 🥗✨">
+          Healthy Bites — Fresh Salad Social Media Design Series 🥗✨
         </h3>
 
         
-          <p class="card-desc-text" title="Fresh salad range එකට clean, healthy &amp; premium look එකක් දෙන්න try කරපු design series එකක්.">
-            Fresh salad range එකට clean, healthy &amp; premium look එකක් දෙන්න try කරපු design series එකක්.
+          <p class="card-desc-text" title="A clean, vibrant, and health-focused social media design series crafted for the Healthy Bites fresh salad line.">
+            A clean, vibrant, and health-focused social media design series crafted for the Healthy Bites fresh salad line.
           </p>
         
 
@@ -919,9 +928,9 @@ body.portfolio-light-body {
         <div class="card-action-bar">
           
             <button 
-              onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/13XCDy5/3.jpg&quot;,&quot;https://i.ibb.co/Mykxrysx/4.jpg&quot;,&quot;https://i.ibb.co/S4ddDvBZ/5.jpg&quot;,&quot;https://i.ibb.co/gLWk34dj/7.jpg&quot;,&quot;https://i.ibb.co/rG7gb4j2/8.jpg&quot;,&quot;https://i.ibb.co/m5p2XBrT/9.jpg&quot;], 'Healthy Bites Mawanella වෙනුවෙන් කරපු අලුත්ම Social Media Design Set එක 🥗✨')"
+              onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/13XCDy5/3.jpg&quot;,&quot;https://i.ibb.co/Mykxrysx/4.jpg&quot;,&quot;https://i.ibb.co/S4ddDvBZ/5.jpg&quot;,&quot;https://i.ibb.co/gLWk34dj/7.jpg&quot;,&quot;https://i.ibb.co/rG7gb4j2/8.jpg&quot;,&quot;https://i.ibb.co/m5p2XBrT/9.jpg&quot;], 'Healthy Bites — Fresh Salad Social Media Design Series 🥗✨')"
               class="card-btn-action card-btn-view"
-              aria-label="View photos for Healthy Bites Mawanella වෙනුවෙන් කරපු අලුත්ම Social Media Design Set එක 🥗✨"
+              aria-label="View photos for Healthy Bites — Fresh Salad Social Media Design Series 🥗✨"
             >
               <i class="fas fa-search-plus text-[10px]"></i>
               <span>View Gallery</span>
@@ -931,12 +940,12 @@ body.portfolio-light-body {
           
 
           <a 
-            href="https://wa.me/94716125715?text=Hello%20Pixel%20by%20Maliya%2C%20I%20am%20interested%20in%3A%20Healthy%20Bites%20Mawanella%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%94%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%8A%20%E0%B6%9A%E0%B6%BB%E0%B6%B4%E0%B7%94%20%E0%B6%85%E0%B6%BD%E0%B7%94%E0%B6%AD%E0%B7%8A%E0%B6%B8%20Social%20Media%20Design%20Set%20%E0%B6%91%E0%B6%9A%20%F0%9F%A5%97%E2%9C%A8" 
+            href="https://wa.me/94716125715?text=Hello%20Pixel%20by%20Maliya%2C%20I%20am%20interested%20in%3A%20Healthy%20Bites%20Fresh%20Salad%20Social%20Media%20Design%20Series" 
             target="_blank" 
             rel="noopener noreferrer"
             class="card-btn-action text-emerald-600 bg-emerald-50 border border-emerald-200 hover:bg-emerald-600 hover:text-white"
             onclick="event.stopPropagation()"
-            aria-label="Inquire about Healthy Bites Mawanella වෙනුවෙන් කරපු අලුත්ම Social Media Design Set එක 🥗✨"
+            aria-label="Inquire about Healthy Bites — Fresh Salad Social Media Design Series"
           >
             <i class="fab fa-whatsapp text-[10px]"></i>
             <span>Inquire</span>
@@ -2629,10 +2638,10 @@ Transforming ideas into icons. DM for branding inquiries. ✨
 
     <article class="portfolio-card-light" data-id="G5fOEpL3Sdutgx9GTSyB" data-type="graphic" data-category="visiting-card">
       <!-- Media Area -->
-      <div class="card-media-box aspect-[4/3]" style="aspect-ratio: 4/3;" onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/4R2Z4nXt/Business-Card-Mockup-2.jpg&quot;,&quot;https://i.ibb.co/C56P5n6B/PXL-20260202-120311573-MP.jpg&quot;,&quot;https://i.ibb.co/vv4tHzWJ/PXL-20260202-100506283-PORTRAIT-2.jpg&quot;,&quot;https://i.ibb.co/R4tTyhqz/PXL-20260202-120211753.jpg&quot;,&quot;https://i.ibb.co/Hfkm9J95/PXL-20260202-120121457-2.jpg&quot;], 'First Impression එක තමයි හොඳම Impression එක! 🤝✨')">
+      <div class="card-media-box aspect-[4/3]" style="aspect-ratio: 4/3;" onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/4R2Z4nXt/Business-Card-Mockup-2.jpg&quot;,&quot;https://i.ibb.co/C56P5n6B/PXL-20260202-120311573-MP.jpg&quot;,&quot;https://i.ibb.co/vv4tHzWJ/PXL-20260202-100506283-PORTRAIT-2.jpg&quot;,&quot;https://i.ibb.co/R4tTyhqz/PXL-20260202-120211753.jpg&quot;,&quot;https://i.ibb.co/Hfkm9J95/PXL-20260202-120121457-2.jpg&quot;], 'First Impression Is Everything — Incraft Corporate Card 🤝✨')">
         <img 
           src="https://i.ibb.co/4R2Z4nXt/Business-Card-Mockup-2.jpg" 
-          alt="First Impression එක තමයි හොඳම Impression එක! 🤝✨" 
+          alt="First Impression Is Everything — Incraft Corporate Card 🤝✨" 
           loading="lazy"
           class="card-media-img"
           onerror="this.onerror=null; this.src='logo.png'; this.classList.add('p-8', 'object-contain');"
@@ -2656,13 +2665,13 @@ Transforming ideas into icons. DM for branding inquiries. ✨
           
         </div>
 
-        <h3 class="card-title-text" title="First Impression එක තමයි හොඳම Impression එක! 🤝✨">
-          First Impression එක තමයි හොඳම Impression එක! 🤝✨
+        <h3 class="card-title-text" title="First Impression Is Everything — Incraft Corporate Card 🤝✨">
+          First Impression Is Everything — Incraft Corporate Card 🤝✨
         </h3>
 
         
-          <p class="card-desc-text" title="Incraft Sofa වෙනුවෙන් අප නිර්මාණය කළ මේ නවීන පන්නයේ Visiting Card එකේ තිබෙන්නේ පිරිසිදු (Clean), වෘත්තීය (Professional) සහ ආකර්ෂණීය නිමාවක්. ඔබේ ව්‍යාපාරයේ ගෞරවය රැකෙන විදිහට ලස්සනම design එකක් කරගන්න අදම අපිට කතා කරන්න.">
-            Incraft Sofa වෙනුවෙන් අප නිර්මාණය කළ මේ නවීන පන්නයේ Visiting Card එකේ තිබෙන්නේ පිරිසිදු (Clean), වෘත්තීය (Professional) සහ ආකර්ෂණීය නිමාවක්. ඔබේ ව්‍යාපාරයේ ගෞරවය රැකෙන විදිහට ලස්සනම design එකක් කරගන්න අදම අපිට කතා කරන්න.
+          <p class="card-desc-text" title="A clean, modern, and executive visiting card system crafted for Incraft Sofa with crisp typography and premium print finishing.">
+            A clean, modern, and executive visiting card system crafted for Incraft Sofa with crisp typography and premium print finishing.
           </p>
         
 
@@ -2670,9 +2679,9 @@ Transforming ideas into icons. DM for branding inquiries. ✨
         <div class="card-action-bar">
           
             <button 
-              onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/4R2Z4nXt/Business-Card-Mockup-2.jpg&quot;,&quot;https://i.ibb.co/C56P5n6B/PXL-20260202-120311573-MP.jpg&quot;,&quot;https://i.ibb.co/vv4tHzWJ/PXL-20260202-100506283-PORTRAIT-2.jpg&quot;,&quot;https://i.ibb.co/R4tTyhqz/PXL-20260202-120211753.jpg&quot;,&quot;https://i.ibb.co/Hfkm9J95/PXL-20260202-120121457-2.jpg&quot;], 'First Impression එක තමයි හොඳම Impression එක! 🤝✨')"
+              onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/4R2Z4nXt/Business-Card-Mockup-2.jpg&quot;,&quot;https://i.ibb.co/C56P5n6B/PXL-20260202-120311573-MP.jpg&quot;,&quot;https://i.ibb.co/vv4tHzWJ/PXL-20260202-100506283-PORTRAIT-2.jpg&quot;,&quot;https://i.ibb.co/R4tTyhqz/PXL-20260202-120211753.jpg&quot;,&quot;https://i.ibb.co/Hfkm9J95/PXL-20260202-120121457-2.jpg&quot;], 'First Impression Is Everything — Incraft Corporate Card 🤝✨')"
               class="card-btn-action card-btn-view"
-              aria-label="View photos for First Impression එක තමයි හොඳම Impression එක! 🤝✨"
+              aria-label="View photos for First Impression Is Everything — Incraft Corporate Card 🤝✨"
             >
               <i class="fas fa-search-plus text-[10px]"></i>
               <span>View Gallery</span>
@@ -2682,12 +2691,12 @@ Transforming ideas into icons. DM for branding inquiries. ✨
           
 
           <a 
-            href="https://wa.me/94716125715?text=Hello%20Pixel%20by%20Maliya%2C%20I%20am%20interested%20in%3A%20First%20Impression%20%E0%B6%91%E0%B6%9A%20%E0%B6%AD%E0%B6%B8%E0%B6%BA%E0%B7%92%20%E0%B7%84%E0%B7%9C%E0%B6%B3%E0%B6%B8%20Impression%20%E0%B6%91%E0%B6%9A!%20%F0%9F%A4%9D%E2%9C%A8" 
+            href="https://wa.me/94716125715?text=Hello%20Pixel%20by%20Maliya%2C%20I%20am%20interested%20in%3A%20Incraft%20Corporate%20Visiting%20Card" 
             target="_blank" 
             rel="noopener noreferrer"
             class="card-btn-action text-emerald-600 bg-emerald-50 border border-emerald-200 hover:bg-emerald-600 hover:text-white"
             onclick="event.stopPropagation()"
-            aria-label="Inquire about First Impression එක තමයි හොඳම Impression එක! 🤝✨"
+            aria-label="Inquire about First Impression Is Everything — Incraft Corporate Card"
           >
             <i class="fab fa-whatsapp text-[10px]"></i>
             <span>Inquire</span>
@@ -2699,10 +2708,10 @@ Transforming ideas into icons. DM for branding inquiries. ✨
 
     <article class="portfolio-card-light" data-id="641ZtAt0isL169I3N2c6" data-type="graphic" data-category="visiting-card">
       <!-- Media Area -->
-      <div class="card-media-box aspect-[4/3]" style="aspect-ratio: 4/3;" onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/5WfkWY5P/PXL-20260209-185723338.jpg&quot;,&quot;https://i.ibb.co/whs9BXMD/PXL-20260209-185732151.jpg&quot;,&quot;https://i.ibb.co/fYD0WmSC/PXL-20260209-185758878.jpg&quot;,&quot;https://i.ibb.co/pvhYVc2g/PXL-20260209-185752572.jpg&quot;], 'Downsouth Car Rental වෙනුවෙන් කළ නවතම නිර්මාණය! 🚗✨')">
+      <div class="card-media-box aspect-[4/3]" style="aspect-ratio: 4/3;" onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/5WfkWY5P/PXL-20260209-185723338.jpg&quot;,&quot;https://i.ibb.co/whs9BXMD/PXL-20260209-185732151.jpg&quot;,&quot;https://i.ibb.co/fYD0WmSC/PXL-20260209-185758878.jpg&quot;,&quot;https://i.ibb.co/pvhYVc2g/PXL-20260209-185752572.jpg&quot;], 'Downsouth Car Rental — Brand Identity &amp; Card Design 🚗✨')">
         <img 
           src="https://i.ibb.co/5WfkWY5P/PXL-20260209-185723338.jpg" 
-          alt="Downsouth Car Rental වෙනුවෙන් කළ නවතම නිර්මාණය! 🚗✨" 
+          alt="Downsouth Car Rental — Brand Identity &amp; Card Design 🚗✨" 
           loading="lazy"
           class="card-media-img"
           onerror="this.onerror=null; this.src='logo.png'; this.classList.add('p-8', 'object-contain');"
@@ -2726,13 +2735,13 @@ Transforming ideas into icons. DM for branding inquiries. ✨
           
         </div>
 
-        <h3 class="card-title-text" title="Downsouth Car Rental වෙනුවෙන් කළ නවතම නිර්මාණය! 🚗✨">
-          Downsouth Car Rental වෙනුවෙන් කළ නවතම නිර්මාණය! 🚗✨
+        <h3 class="card-title-text" title="Downsouth Car Rental — Brand Identity &amp; Card Design 🚗✨">
+          Downsouth Car Rental — Brand Identity &amp; Card Design 🚗✨
         </h3>
 
         
-          <p class="card-desc-text" title="ඔබේ ව්‍යාපාරයේ අනන්‍යතාවය විදහාපාන උසස් තත්ත්වයේ Visiting Cards දැන් අපෙන්. පාරිභෝගිකයාගේ අවශ්‍යතාවය පරිදි ඉතා ආකර්ෂණීය ලෙස නිර්මාණය කර, උසස්ම ප්‍රමිතියට මුද්‍රණය කර දිවයින පුරා බෙදාහැරීමට අප සූදානම්.">
-            ඔබේ ව්‍යාපාරයේ අනන්‍යතාවය විදහාපාන උසස් තත්ත්වයේ Visiting Cards දැන් අපෙන්. පාරිභෝගිකයාගේ අවශ්‍යතාවය පරිදි ඉතා ආකර්ෂණීය ලෙස නිර්මාණය කර, උසස්ම ප්‍රමිතියට මුද්‍රණය කර දිවයින පුරා බෙදාහැරීමට අප සූදානම්.
+          <p class="card-desc-text" title="Custom luxury visiting cards engineered for high brand recall, sharp print clarity, and modern corporate presentation.">
+            Custom luxury visiting cards engineered for high brand recall, sharp print clarity, and modern corporate presentation.
           </p>
         
 
@@ -2740,9 +2749,9 @@ Transforming ideas into icons. DM for branding inquiries. ✨
         <div class="card-action-bar">
           
             <button 
-              onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/5WfkWY5P/PXL-20260209-185723338.jpg&quot;,&quot;https://i.ibb.co/whs9BXMD/PXL-20260209-185732151.jpg&quot;,&quot;https://i.ibb.co/fYD0WmSC/PXL-20260209-185758878.jpg&quot;,&quot;https://i.ibb.co/pvhYVc2g/PXL-20260209-185752572.jpg&quot;], 'Downsouth Car Rental වෙනුවෙන් කළ නවතම නිර්මාණය! 🚗✨')"
+              onclick="window.pixelOpenGallery([&quot;https://i.ibb.co/5WfkWY5P/PXL-20260209-185723338.jpg&quot;,&quot;https://i.ibb.co/whs9BXMD/PXL-20260209-185732151.jpg&quot;,&quot;https://i.ibb.co/fYD0WmSC/PXL-20260209-185758878.jpg&quot;,&quot;https://i.ibb.co/pvhYVc2g/PXL-20260209-185752572.jpg&quot;], 'Downsouth Car Rental — Brand Identity &amp; Card Design 🚗✨')"
               class="card-btn-action card-btn-view"
-              aria-label="View photos for Downsouth Car Rental වෙනුවෙන් කළ නවතම නිර්මාණය! 🚗✨"
+              aria-label="View photos for Downsouth Car Rental — Brand Identity &amp; Card Design 🚗✨"
             >
               <i class="fas fa-search-plus text-[10px]"></i>
               <span>View Gallery</span>
@@ -2752,12 +2761,12 @@ Transforming ideas into icons. DM for branding inquiries. ✨
           
 
           <a 
-            href="https://wa.me/94716125715?text=Hello%20Pixel%20by%20Maliya%2C%20I%20am%20interested%20in%3A%20Downsouth%20Car%20Rental%20%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%94%E0%B7%80%E0%B7%99%E0%B6%B1%E0%B7%8A%20%E0%B6%9A%E0%B7%85%20%E0%B6%B1%E0%B7%80%E0%B6%AD%E0%B6%B8%20%E0%B6%B1%E0%B7%92%E0%B6%BB%E0%B7%8A%E0%B6%B8%E0%B7%8F%E0%B6%AB%E0%B6%BA!%20%F0%9F%9A%97%E2%9C%A8" 
+            href="https://wa.me/94716125715?text=Hello%20Pixel%20by%20Maliya%2C%20I%20am%20interested%20in%3A%20Downsouth%20Car%20Rental%20Brand%20Card%20Design" 
             target="_blank" 
             rel="noopener noreferrer"
             class="card-btn-action text-emerald-600 bg-emerald-50 border border-emerald-200 hover:bg-emerald-600 hover:text-white"
             onclick="event.stopPropagation()"
-            aria-label="Inquire about Downsouth Car Rental වෙනුවෙන් කළ නවතම නිර්මාණය! 🚗✨"
+            aria-label="Inquire about Downsouth Car Rental — Brand Identity &amp; Card Design"
           >
             <i class="fab fa-whatsapp text-[10px]"></i>
             <span>Inquire</span>
@@ -2813,7 +2822,7 @@ Transforming ideas into icons. DM for branding inquiries. ✨
           <img src="logo.png" alt="Pixel by Maliya Logo" class="w-10 h-10 object-contain" />
           <div>
             <span class="font-display font-extrabold text-base text-slate-900">Pixel by <span class="portfolio-gradient-violet">Maliya</span></span>
-            <p class="text-xs text-slate-500 font-medium">Sri Lanka's Premier Digital &amp; Software Studio</p>
+            <p class="text-xs text-slate-500 font-medium">Global Digital Engineering &amp; Creative Software Studio</p>
           </div>
         </div>
 
@@ -2839,7 +2848,7 @@ Transforming ideas into icons. DM for branding inquiries. ✨
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
-        <p>© 2026 Pixel by Maliya. All rights reserved. <span class="text-emerald-700 font-semibold">🎄✨ Merry Christmas &amp; Happy New Year 2027!</span></p>
+        <p>© 2026 Pixel by Maliya. All rights reserved. <span class="holiday-only text-emerald-700 font-semibold">🎄✨ Merry Christmas &amp; Happy New Year 2027!</span></p>
         <p class="font-medium text-slate-500">Fast, Accessible &amp; Verified Client Records</p>
       </div>
     </div>
@@ -2884,7 +2893,7 @@ Transforming ideas into icons. DM for branding inquiries. ✨
   <script defer src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
   <script defer src="firebase-init.js"></script>
   <script defer src="db.js?v=xmas27"></script>
-  <script defer src="js/portfolio-light.js?v=xmas29"></script><script defer src="js/premium-snow.js?v=xmas29"></script><script defer src="js/christmas-theme.js?v=xmas29"></script>
+  <script defer src="js/portfolio-light.js?v=xmas32"></script><script defer src="js/premium-snow.js?v=xmas32"></script><script defer src="js/christmas-theme.js?v=xmas32"></script>
 </body>
 
 </html>

@@ -6,6 +6,13 @@
     var target = window.location.pathname.replace(/\/index\.html$/, '/') + window.location.search + window.location.hash;
     window.location.replace(target);
   }
+  (function () {
+    var q = new URLSearchParams(window.location.search).get('holiday');
+    var now = new Date(), m = now.getMonth(), d = now.getDate();
+    var active = q === '1' ? true : (q === '0' ? false : (m === 11 || (m === 0 && d <= 7)));
+    window.PIXEL_HOLIDAY_ACTIVE = active;
+    if (active) document.documentElement.classList.add('pixel-holiday-active');
+  })();
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -102,7 +109,7 @@
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/custom.css?v=xmas31">
+  <link rel="stylesheet" href="css/custom.css?v=xmas32">
 
 </head>
 <body class="text-slate-900 dark:text-slate-100 antialiased h-screen overflow-hidden transition-colors duration-300">
@@ -130,8 +137,8 @@
 
   <!-- ================= BUSINESS CHOOSER (LANDING) ================= -->
   <div id="landing-screen" class="fixed inset-0 z-[100] overflow-y-auto landing-bg transition-colors duration-300">
-    <!-- Luxury Champagne-Gold Satin Top Hairline -->
-    <div class="sticky top-0 z-20 w-full pos-luxury-top-ribbon"></div>
+    <!-- Luxury Champagne-Gold Satin Top Hairline (Holiday Season Only) -->
+    <div class="sticky top-0 z-20 w-full pos-luxury-top-ribbon holiday-only"></div>
 
     <div class="min-h-full flex flex-col items-center justify-start px-4 sm:px-6 py-6 sm:py-8">
       
@@ -146,11 +153,11 @@
             <i class="fa-solid fa-file-invoice-dollar"></i>
             <span>Reports &amp; Print</span>
           </button>
-          <button type="button" onclick="window.togglePosSnow && window.togglePosSnow()" data-pos-snow-btn aria-pressed="true" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 border border-slate-300 dark:border-white/15 shadow-sm text-xs font-bold text-slate-800 dark:text-sky-200 hover:border-sky-400 transition-all">
+          <button type="button" onclick="window.togglePosSnow && window.togglePosSnow()" data-pos-snow-btn aria-pressed="true" class="holiday-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 border border-slate-300 dark:border-white/15 shadow-sm text-xs font-bold text-slate-800 dark:text-sky-200 hover:border-sky-400 transition-all">
             <i class="fa-solid fa-snowflake text-sky-500"></i>
             <span class="pos-snow-label">Snow On</span>
           </button>
-          <span class="text-xs text-slate-500 font-semibold hidden sm:inline">Pixel by Maliya POS (Cloud · Offline · Hybrid)</span>
+          <span class="text-xs text-slate-500 font-semibold hidden sm:inline">Pixel by Maliya POS · Global Multi-Currency Suite</span>
         </div>
       </div>
 
@@ -161,26 +168,22 @@
           </span>
           <span class="text-xs font-bold tracking-wide text-slate-700 dark:text-slate-300">PIXEL BY MALIYA POS</span>
           <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">DEMO</span>
-          <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-700 to-emerald-700 text-white shadow-sm font-extrabold">✨ Christmas &amp; 2027 Edition</span>
+          <span class="holiday-only text-[10px] px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-700 to-emerald-700 text-white shadow-sm font-extrabold">✨ Christmas &amp; 2027 Edition</span>
         </div>
         <h1 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white leading-tight">
           One system. <span class="grad-text">Every business.</span>
         </h1>
-        <!-- Showstopping Christmas 2026 Welcome Banner -->
-        <div class="mt-6 rounded-3xl p-5 sm:p-6 pos-xmas-festive-banner text-left relative overflow-hidden">
+        <!-- Showstopping Holiday 2026-2027 Welcome Banner (Auto-Expires After Season) -->
+        <div class="holiday-only mt-6 rounded-3xl p-5 sm:p-6 pos-xmas-festive-banner text-left relative overflow-hidden">
           <div class="flex flex-col sm:flex-row items-center gap-5 relative z-10">
             <!-- Decorated Vector SVG Christmas Tree & Wrapped Gifts -->
             <div class="shrink-0 w-24 h-24 rounded-2xl bg-black/20 border border-amber-300/30 flex items-center justify-center p-2 shadow-inner">
               <svg viewBox="0 0 80 86" class="w-full h-full pos-xmas-tree-svg" aria-hidden="true">
-                <!-- Golden Star -->
                 <polygon points="40,3 42.9,10.2 50.6,10.6 44.5,15.4 46.6,22.9 40,18.6 33.4,22.9 35.5,15.4 29.4,10.6 37.1,10.2" fill="#fde047"/>
-                <!-- Tree Tiers -->
                 <polygon points="40,15 21,37 59,37" fill="#10b981"/>
                 <polygon points="40,28 15,54 65,54" fill="#059669"/>
                 <polygon points="40,42 10,70 70,70" fill="#047857"/>
-                <!-- Trunk -->
                 <rect x="34" y="70" width="12" height="11" rx="2" fill="#78350f"/>
-                <!-- Ornaments -->
                 <circle class="pos-xmas-orb" cx="34" cy="31" r="2.8" fill="#ef4444"/>
                 <circle class="pos-xmas-orb" cx="46" cy="33" r="2.5" fill="#fde047" style="animation-delay:0.4s"/>
                 <circle class="pos-xmas-orb" cx="27" cy="48" r="3" fill="#fde047" style="animation-delay:0.8s"/>
@@ -189,7 +192,6 @@
                 <circle class="pos-xmas-orb" cx="24" cy="64" r="3.2" fill="#ef4444" style="animation-delay:0.6s"/>
                 <circle class="pos-xmas-orb" cx="40" cy="63" r="3.2" fill="#f59e0b" style="animation-delay:1.2s"/>
                 <circle class="pos-xmas-orb" cx="56" cy="64" r="3" fill="#e0f2fe" style="animation-delay:0.5s"/>
-                <!-- Gift Boxes -->
                 <rect x="14" y="72" width="13" height="10" rx="1.5" fill="#ef4444"/>
                 <rect x="19.5" y="72" width="2" height="10" fill="#fde047"/>
                 <rect x="52" y="73" width="14" height="9" rx="1.5" fill="#f59e0b"/>
@@ -198,25 +200,25 @@
             </div>
             <div class="flex-1 text-center sm:text-left space-y-1.5">
               <div class="inline-flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-sm">🎅🎆 Season's Greetings 2026–2027</span>
-                <span class="text-[11px] font-bold xmas-gold-text">✨ නත්තල් &amp; අලුත් අවුරුදු විශේෂ සංස්කරණය</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-sm">✨ Season's Greetings 2026–2027</span>
+                <span class="text-[11px] font-bold xmas-gold-text">Global Holiday Edition</span>
               </div>
               <h2 class="text-xl sm:text-2xl font-black leading-snug text-white-force">
                 Merry Christmas &amp; Happy New Year 2027! 🎄🎆
               </h2>
               <p class="text-xs sm:text-sm xmas-subtext leading-relaxed">
-                <strong class="xmas-gold-text">සුබ නත්තලක් සහ සුබ නව වසරක් වේවා!</strong> Pick any business below to enter our <strong class="xmas-gold-text">Festive POS Terminal</strong> — complete with live snowfall, gold festive styling &amp; printed holiday receipts! 🎁
+                Wishing global business owners a joyful festive season! Select any industry below to launch our <strong class="xmas-gold-text">Festive POS Terminal</strong> — complete with live snowfall, A4 analytics &amp; holiday customer receipts. 🎁
               </p>
             </div>
           </div>
         </div>
         <div class="mt-6 max-w-2xl mx-auto p-5 md:p-6 rounded-2xl bg-white/80 dark:bg-white/5 border border-primary/30 shadow-[0_0_30px_rgba(var(--primary-rgb),0.15)] relative overflow-hidden backdrop-blur-sm">
           <div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-50"></div>
-          <div class="relative z-10 space-y-4 text-left">
-            <p id="typewriter-sinhala" class="text-xl md:text-2xl text-slate-900 dark:text-white font-black min-h-[4rem] md:min-h-[3rem] border-r-2 border-primary pr-1 inline-block leading-snug">
+          <div class="relative z-10 space-y-2.5 text-left">
+            <p id="typewriter-headline" class="text-lg md:text-xl text-slate-900 dark:text-white font-black min-h-[3.5rem] border-r-2 border-primary pr-1 inline-block leading-snug">
             </p>
             <br>
-            <p id="typewriter-english" class="text-sm md:text-base text-slate-700 dark:text-slate-300 min-h-[2.5rem] md:min-h-[2rem] inline-block font-medium">
+            <p id="typewriter-sub" class="text-xs md:text-sm text-slate-600 dark:text-slate-300 min-h-[2rem] inline-block font-medium">
             </p>
           </div>
         </div>
@@ -224,40 +226,41 @@
         <script>
           document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
-              const sinhalaText = "මෙතැන ව්‍යාපාර කිහිපයකට අදාළ POS පද්ධති කිහිපයක් ඇත. කරුණාකර ඔබගේ ව්‍යාපාරයට ගැළපෙන පද්ධතිය තෝරාගන්න.";
-              const englishText = "Here are several POS systems for different types of businesses. Please select the system that best suits your requirements.";
-              
-              const sinhalaEl = document.getElementById("typewriter-sinhala");
-              const englishEl = document.getElementById("typewriter-english");
-              
+              const headlineText = "Universal Cloud & Offline POS software built for modern retail, dining, pharmacies & service businesses worldwide.";
+              const subText = "Select an industry workspace below to launch live billing, inventory tracking, and printable A4 reports.";
+
+              const headlineEl = document.getElementById("typewriter-headline");
+              const subEl = document.getElementById("typewriter-sub");
+              if (!headlineEl || !subEl) return;
+
               let i = 0;
               let j = 0;
-              const speed = 40;
-              
-              function typeSinhala() {
-                if (i < sinhalaText.length) {
-                  sinhalaEl.innerHTML += sinhalaText.charAt(i);
+              const speed = 28;
+
+              function typeHeadline() {
+                if (i < headlineText.length) {
+                  headlineEl.textContent += headlineText.charAt(i);
                   i++;
-                  setTimeout(typeSinhala, speed);
+                  setTimeout(typeHeadline, speed);
                 } else {
-                  sinhalaEl.classList.remove('border-r-2', 'border-primary', 'pr-1');
-                  englishEl.classList.add('border-r-2', 'border-primary', 'pr-1');
-                  setTimeout(typeEnglish, 300);
+                  headlineEl.classList.remove('border-r-2', 'border-primary', 'pr-1');
+                  subEl.classList.add('border-r-2', 'border-primary', 'pr-1');
+                  setTimeout(typeSub, 200);
                 }
               }
-              
-              function typeEnglish() {
-                if (j < englishText.length) {
-                  englishEl.innerHTML += englishText.charAt(j);
+
+              function typeSub() {
+                if (j < subText.length) {
+                  subEl.textContent += subText.charAt(j);
                   j++;
-                  setTimeout(typeEnglish, speed);
+                  setTimeout(typeSub, speed);
                 } else {
-                  englishEl.classList.remove('border-r-2', 'border-primary', 'pr-1');
+                  subEl.classList.remove('border-r-2', 'border-primary', 'pr-1');
                 }
               }
-              
-              typeSinhala();
-            }, 800);
+
+              typeHeadline();
+            }, 600);
           });
         </script>
       </div>
@@ -266,17 +269,17 @@
 
       <div class="mt-12 max-w-3xl text-center bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-none rounded-2xl p-6 mx-4 backdrop-blur-sm" style="animation: fadeUp 0.6s 0.4s both">
         <i class="fa-solid fa-wand-magic-sparkles text-primary text-3xl mb-4 animate-bounce inline-block"></i>
-        <p class="text-sm md:text-base text-slate-800 dark:text-slate-200 font-bold mb-2">
-          ඔබගේ ව්‍යාපාරයට අදාළ සියලුම දේවල් අවශ්‍ය විදියට වෙනස් කරගන්න (Customize) පුළුවන්. ඒ සඳහා අමතර අය කිරීමක් සිදු නොවේ.
+        <p class="text-sm md:text-base text-slate-800 dark:text-slate-200 font-bold mb-1.5">
+          100% Tailored Global Customization Included
         </p>
         <p class="text-xs text-slate-600 dark:text-slate-400 font-medium">
-          We can customize all features according to your business needs without any additional charges.
+          Every workflow, tax rule, receipt template, and multi-currency setting can be tailored to match your business anywhere in the world at zero extra setup cost.
         </p>
       </div>
 
       <!-- Other Services Section -->
       <div class="mt-12 w-full max-w-4xl px-4" style="animation: fadeUp 0.6s 0.6s both">
-        <h3 class="text-lg font-black text-center text-slate-900 dark:text-white mb-6 tracking-wide">අපගේ අනෙකුත් සේවාවන් (Our Other Services)</h3>
+        <h3 class="text-lg font-black text-center text-slate-900 dark:text-white mb-6 tracking-wide">Explore Our Global Digital Services</h3>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           <div class="bg-white dark:bg-slate-800/50 rounded-2xl p-5 border border-slate-200 dark:border-white/5 hover:border-blue-500 hover:dark:border-blue-500/50 transition-all hover:-translate-y-1 shadow-sm hover:shadow-lg">
             <i class="fa-brands fa-facebook text-blue-500 text-4xl mb-3"></i>
@@ -334,7 +337,7 @@
             <p id="sidebar-store-type" class="text-xs text-primary font-semibold truncate">Cloud · Offline · Hybrid POS</p>
           </div>
         </div>
-        <div class="px-3 py-1.5 rounded-xl pos-xmas-festive-banner flex items-center justify-between text-[10px] font-extrabold">
+        <div class="holiday-only px-3 py-1.5 rounded-xl pos-xmas-festive-banner flex items-center justify-between text-[10px] font-extrabold">
           <span class="text-white-force">🎄✨ Xmas &amp; New Year</span>
           <span class="xmas-gold-text">2026–27</span>
         </div>
@@ -363,7 +366,7 @@
       <!-- Top Header Bar -->
       <header class="glass-nav sticky top-0 z-20 border-b border-white/5 shadow-md">
         <!-- Luxury Champagne-Gold Satin Hairline -->
-        <div class="pos-luxury-top-ribbon"></div>
+        <div class="pos-luxury-top-ribbon holiday-only"></div>
         <div class="px-4 md:px-8 py-2.5 flex items-center justify-between">
           <div class="flex items-center space-x-2 md:space-x-4 min-w-0">
             <button onclick="toggleSidebar()" class="md:hidden text-slate-800 dark:text-white p-2">
@@ -374,14 +377,14 @@
               <span>Studio</span>
             </a>
             <h1 id="page-title" class="font-extrabold text-base md:text-xl text-slate-900 dark:text-white tracking-tight truncate">Dashboard</h1>
-            <span class="hidden lg:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-600/15 border border-red-500/30 text-[10px] font-extrabold text-red-700 dark:text-amber-300 whitespace-nowrap">
+            <span class="holiday-only hidden lg:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-600/15 border border-red-500/30 text-[10px] font-extrabold text-red-700 dark:text-amber-300 whitespace-nowrap">
               <span>🎄✨</span> Merry Xmas &amp; Happy 2027
             </span>
           </div>
 
           <div class="flex items-center space-x-2 md:space-x-3">
             <!-- Snowfall Toggle -->
-            <button type="button" onclick="window.togglePosSnow && window.togglePosSnow()" data-pos-snow-btn aria-pressed="true" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/80 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-xs font-bold text-slate-700 dark:text-sky-200 hover:border-sky-400 transition-all shadow-sm" title="Toggle Christmas Snowfall">
+            <button type="button" onclick="window.togglePosSnow && window.togglePosSnow()" data-pos-snow-btn aria-pressed="true" class="holiday-only inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/80 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-xs font-bold text-slate-700 dark:text-sky-200 hover:border-sky-400 transition-all shadow-sm" title="Toggle Holiday Snowfall">
               <i class="fa-solid fa-snowflake text-sky-500"></i>
               <span class="pos-snow-label hidden md:inline">Snow On</span>
             </button>
@@ -401,7 +404,7 @@
             <button onclick="switchTab('billing')" class="hidden sm:flex px-4 py-2 btn-primary font-bold text-xs rounded-xl shadow-lg transition-all items-center gap-2">
               <i class="fa-solid fa-plus"></i> New Sale
             </button>
-            <button type="button" onclick="window.showPosChristmasGreeting && window.showPosChristmasGreeting(document.getElementById('sidebar-store-name')?.innerText)" class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-600 dark:text-amber-300 text-sm hover:scale-105 transition-transform" title="Season's Greetings">
+            <button type="button" onclick="window.showPosChristmasGreeting && window.showPosChristmasGreeting(document.getElementById('sidebar-store-name')?.innerText)" class="holiday-only w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-600 dark:text-amber-300 text-sm hover:scale-105 transition-transform" title="Season's Greetings">
               🎄
             </button>
           </div>
@@ -418,28 +421,28 @@
             <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
               <div class="space-y-1">
                 <div class="inline-flex flex-wrap items-center gap-2 mb-1.5">
-                  <p class="text-xs font-extrabold uppercase tracking-widest xmas-gold-text" id="dash-hero-eyebrow">WELCOME BACK · FESTIVE EDITION</p>
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow-sm">
+                  <p class="text-xs font-extrabold uppercase tracking-widest xmas-gold-text" id="dash-hero-eyebrow">WELCOME BACK</p>
+                  <span class="holiday-only inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow-sm">
                     🎄✨ Merry Christmas &amp; Happy 2027
                   </span>
                 </div>
                 <h2 class="text-2xl md:text-3xl font-black text-white-force mt-1" id="dash-hero-title">Store Dashboard</h2>
-                <p class="text-sm xmas-subtext mt-1" id="dash-hero-sub">Season's Greetings! Here is how your business is performing this Christmas &amp; New Year season.</p>
+                <p class="text-sm xmas-subtext mt-1" id="dash-hero-sub">Real-time overview of store revenue, stock levels, and daily operations.</p>
                 <div class="pt-2.5 flex flex-wrap items-center gap-2.5">
-                  <button onclick="switchTab('billing')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-emerald-950 hover:bg-amber-100 font-extrabold text-xs shadow-lg transition-all">
+                  <button onclick="switchTab('billing')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-emerald-950 hover:bg-amber-100 font-extrabold text-xs shadow-lg transition-all border border-slate-200/60">
                     <i class="fa-solid fa-cash-register text-emerald-700"></i>
-                    <span>Open Festive POS Counter</span>
+                    <span>Open <span class="holiday-only">Festive </span>POS Counter</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                   </button>
-                  <button onclick="switchTab('reports')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 border border-amber-300/40 text-white-force font-extrabold text-xs shadow-md transition-all">
+                  <button onclick="switchTab('reports')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/80 dark:bg-black/30 hover:bg-slate-900 border border-amber-300/40 text-white font-extrabold text-xs shadow-md transition-all">
                     <i class="fa-solid fa-chart-column text-amber-300"></i>
                     <span>Full Period Reports</span>
                   </button>
-                  <span class="text-xs font-extrabold xmas-gold-text">✨ සුබ නත්තලක් &amp; සුබ නව වසරක් වේවා!</span>
+                  <span class="holiday-only text-xs font-extrabold xmas-gold-text">✨ Wishing you joyful holiday sales!</span>
                 </div>
               </div>
               <div class="flex items-center gap-4 shrink-0">
-                <div class="hidden sm:block w-16 h-16 p-1.5 rounded-2xl bg-black/20 border border-amber-300/30">
+                <div class="holiday-only hidden sm:block w-16 h-16 p-1.5 rounded-2xl bg-black/20 border border-amber-300/30">
                   <svg viewBox="0 0 80 86" class="w-full h-full pos-xmas-tree-svg" aria-hidden="true">
                     <polygon points="40,3 42.9,10.2 50.6,10.6 44.5,15.4 46.6,22.9 40,18.6 33.4,22.9 35.5,15.4 29.4,10.6 37.1,10.2" fill="#fde047"/>
                     <polygon points="40,15 21,37 59,37" fill="#10b981"/>
@@ -456,7 +459,7 @@
                   </svg>
                 </div>
                 <div class="text-right">
-                  <p class="text-[11px] xmas-subtext font-semibold">Today · Festive Season</p>
+                  <p class="text-[11px] xmas-subtext font-semibold"><span class="holiday-only">Today · Festive Season</span><span class="normal-only">Today</span></p>
                   <p class="text-sm font-bold text-white-force" id="dash-today-date">—</p>
                 </div>
                 <div class="w-14 h-14 rounded-2xl btn-primary flex items-center justify-center text-2xl shadow-lg border border-white/25">
@@ -544,16 +547,16 @@
 
           <div class="lg:col-span-5">
             <div class="glass-panel p-5 rounded-2xl space-y-4 sticky top-20">
-              <div class="px-3.5 py-2 rounded-xl pos-xmas-festive-banner flex items-center justify-between text-xs font-extrabold">
-                <span class="text-white-force">🎄✨ Xmas &amp; New Year Counter · සුබ නව වසරක්!</span>
-                <span class="xmas-gold-text">🎆 2027</span>
+              <div class="holiday-only px-3.5 py-2 rounded-xl pos-xmas-festive-banner flex items-center justify-between text-xs font-extrabold">
+                <span class="text-white-force">🎄✨ Holiday Season Billing Counter</span>
+                <span class="xmas-gold-text">🎆 2026–27</span>
               </div>
               <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <div class="flex items-center gap-2">
                   <h3 class="font-bold text-slate-100 text-lg flex items-center gap-2">
                     <i class="fa-solid fa-cart-shopping text-emerald-400"></i> Cart
                   </h3>
-                  <span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold shadow-sm">🎅 Festive Rush</span>
+                  <span class="holiday-only px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold shadow-sm">✨ Festive Sale</span>
                 </div>
                 <button onclick="clearCart()" class="text-xs text-rose-400 hover:text-rose-300 font-medium">Clear</button>
               </div>
@@ -1847,10 +1850,11 @@
         <div id="rec-change-row" class="flex justify-between text-xs font-black border-t border-slate-800 pt-1"><span>Change Given:</span><span id="rec-change">Rs. 0.00</span></div>
       </div>
       <div class="text-center pt-2 space-y-2">
-        <div class="pos-xmas-receipt-box text-[11px] font-bold">
-          🎄 Merry Christmas 2026 &amp; Happy New Year 2027! ✨🎆<br>
-          <span class="text-[10px] font-semibold">සුබ නත්තලක් සහ සුබ නව වසරක් වේවා! Thank you!</span>
+        <div class="holiday-only pos-xmas-receipt-box text-[11px] font-bold">
+          🎄 Merry Christmas 2026 &amp; Happy New Year 2027! ✨<br>
+          <span class="text-[10px] font-semibold">Wishing you happiness and prosperity. Thank you for visiting!</span>
         </div>
+        <p class="normal-only text-[11px] font-semibold text-slate-600">Thank you for your business! Please visit us again.</p>
         <div class="font-mono text-xs tracking-widest text-slate-800 font-bold">||||| | |||||| || | ||||</div>
       </div>
       <div class="flex gap-2 pt-2 no-print">
@@ -1970,11 +1974,11 @@
   <script src="js/rooms.js?v=xmas26"></script>
   <script src="js/distribution.js?v=xmas26"></script>
   <script src="js/customer360.js?v=xmas26"></script>
-  <script src="js/pages.js?v=xmas31"></script>
-  <script src="js/reports.js?v=xmas31"></script>
-  <script src="js/app.js?v=xmas31"></script>
-  <script src="../js/premium-snow.js?v=xmas31"></script>
-  <script src="js/pos-christmas.js?v=xmas31"></script>
+  <script src="js/pages.js?v=xmas32"></script>
+  <script src="js/reports.js?v=xmas32"></script>
+  <script src="js/app.js?v=xmas32"></script>
+  <script src="../js/premium-snow.js?v=xmas32"></script>
+  <script src="js/pos-christmas.js?v=xmas32"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       if (typeof window.pixelTrackEvent === 'function') {

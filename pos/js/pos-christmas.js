@@ -43,18 +43,20 @@
     }
     syncSnowButtons();
     if (typeof toast === 'function') {
-      toast(nextPaused ? 'Snowfall paused' : '🎄🎆 Merry Christmas & Happy 2027! Luxury Snowfall On ✨', 'info');
+      toast(nextPaused ? 'Snowfall paused' : '🎄✨ Merry Christmas & Happy 2027! Luxury Snowfall On', 'info');
     }
   };
 
   window.showPosChristmasGreeting = function (storeName) {
+    if (window.PIXEL_HOLIDAY_ACTIVE === false) return;
     const label = storeName || 'Pixel POS';
     if (typeof toast === 'function') {
-      toast(`🎄🎆 Merry Christmas & Happy New Year 2027! සුබ නව වසරක් වේවා! Welcome to ${label} ✨`, 'success');
+      toast(`🎄✨ Merry Christmas & Happy New Year 2027! Welcome to ${label}`, 'success');
     }
   };
 
   function boot() {
+    if (window.PIXEL_HOLIDAY_ACTIVE === false) return;
     initPosSnow();
   }
 

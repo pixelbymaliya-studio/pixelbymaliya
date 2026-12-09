@@ -14,9 +14,20 @@
     { id: 'yearly', label: 'Yearly Report', short: 'Yearly (1Y)', days: 365, subtitle: 'Full 12-month & quarterly annual financial statement' }
   ];
 
+  const CURRENCIES = {
+    LKR: { code: 'LKR', symbol: 'Rs.', name: 'Sri Lankan Rupee (LKR)', rate: 1 },
+    USD: { code: 'USD', symbol: '$', name: 'US Dollar (USD)', rate: 1 / 300 },
+    EUR: { code: 'EUR', symbol: '€', name: 'Euro (EUR)', rate: 1 / 325 },
+    GBP: { code: 'GBP', symbol: '£', name: 'British Pound (GBP)', rate: 1 / 380 },
+    AED: { code: 'AED', symbol: 'AED ', name: 'UAE Dirham (AED)', rate: 1 / 82 },
+    SGD: { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar (SGD)', rate: 1 / 225 },
+    AUD: { code: 'AUD', symbol: 'A$', name: 'Australian Dollar (AUD)', rate: 1 / 195 }
+  };
+
   const reportState = {
     period: 'daily',
     dateStr: toIsoDate(new Date()),
+    currency: 'LKR',
     search: '',
     lastReport: null
   };
@@ -37,8 +48,15 @@
       .replace(/"/g, '&quot;');
   }
 
+  function activeCurrency() {
+    return CURRENCIES[reportState.currency] || CURRENCIES.LKR;
+  }
+
   function fmtMoney(n) {
-    return 'Rs. ' + Number(n || 0).toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const cur = activeCurrency();
+    const val = Number(n || 0) * cur.rate;
+    const prefix = cur.symbol.endsWith(' ') ? cur.symbol : (cur.symbol === 'Rs.' ? 'Rs. ' : cur.symbol);
+    return prefix + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function hashSeed(str) {
@@ -165,7 +183,7 @@
       type: 'Register',
       badge: 'emerald',
       title: 'POS Register & Cash Float Initialized',
-      detail: `Cash drawer opened cleanly for ${biz.name} with Rs. 15,000.00 float.`
+      detail: `Cash drawer opened cleanly for ${biz.name} with ${fmtMoney(15000)} float.`
     });
 
     if (topOrder) {
@@ -622,6 +640,7 @@
   function renderPeriodControls(biz) {
     const shops = getReportableBusinesses();
     const shopOptions = shops.map(s => `<option value="${s.id}" ${s.id === biz.id ? 'selected' : ''}>${escHtml(s.emoji + ' ' + s.name)}</option>`).join('');
+    const curOptions = Object.values(CURRENCIES).map(c => `<option value="${c.code}" ${c.code === reportState.currency ? 'selected' : ''}>${escHtml(c.code)} (${escHtml(c.symbol.trim())})</option>`).join('');
     const periodButtons = REPORT_PERIODS.map(p => {
       const active = reportState.period === p.id;
       return `
@@ -643,7 +662,7 @@
               <i class="fa-solid fa-file-invoice-dollar text-primary"></i>
               <span>Business Reports &amp; Detailed Statements</span>
             </h2>
-            <p class="text-xs text-slate-400">Select any shop and timeframe (Daily, Weekly, Monthly, 6 Months, Yearly) to inspect transactions &amp; print an A4 full report.</p>
+            <p class="text-xs text-slate-400">Select any industry shop, timeframe (Daily, Weekly, Monthly, 6 Months, Yearly) &amp; display currency to inspect activity and print an A4 statement.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="window.exportPosReportCsv()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-slate-200 transition-all">
@@ -664,6 +683,12 @@
               <i class="fa-solid fa-store text-primary text-xs"></i>
               <select id="rep-shop-select" onchange="window.changePosReportShop(this.value)" class="bg-transparent text-xs font-bold text-slate-100 focus:outline-none cursor-pointer">
                 ${shopOptions}
+              </select>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5">
+              <i class="fa-solid fa-coins text-emerald-400 text-xs"></i>
+              <select id="rep-currency-select" onchange="window.setPosReportCurrency(this.value)" class="bg-transparent text-xs font-bold text-slate-100 focus:outline-none cursor-pointer">
+                ${curOptions}
               </select>
             </div>
             <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5">
@@ -725,7 +750,7 @@
             <div class="text-left md:text-right text-xs space-y-0.5">
               <div class="font-bold text-slate-200"><span class="text-slate-400 font-semibold">Period:</span> ${escHtml(rangeLabel)}</div>
               <div class="text-slate-400">Generated: ${escHtml(generatedAt)}</div>
-              <div class="text-slate-400">Currency: Sri Lankan Rupee (LKR)</div>
+              <div class="text-slate-400">Currency: ${escHtml(activeCurrency().name)}</div>
             </div>
           </div>
 
@@ -1003,7 +1028,7 @@
             </div>
             <div class="border-t border-slate-500/40 pt-2 text-left sm:text-right">
               <div class="font-bold text-white">${escHtml(biz.storeName)} · Pixel POS</div>
-              <div class="text-slate-400">🎄 Merry Christmas &amp; Happy 2027 Statement</div>
+              <div class="text-slate-400">${global.PIXEL_HOLIDAY_ACTIVE !== false ? '🎄 Merry Christmas &amp; Happy 2027 Statement' : 'Official Business Operations Statement'}</div>
             </div>
           </div>
         </div>
@@ -1027,6 +1052,12 @@
 
   global.setPosReportPeriod = function (periodId) {
     reportState.period = periodId;
+    renderFullReportsTab();
+  };
+
+  global.setPosReportCurrency = function (code) {
+    if (!code || !CURRENCIES[code]) return;
+    reportState.currency = code;
     renderFullReportsTab();
   };
 

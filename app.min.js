@@ -314,11 +314,11 @@ const POS_INDUSTRIES = {
             { icon: 'fas fa-network-wired', title: 'Multi-Register LAN Clustering', desc: 'Up to 20 billing counters sync locally via LAN even if internet cable is cut.' },
             { icon: 'fas fa-brain', title: 'AI Demand & Auto-Reorder', desc: 'Predicts stock depletion and auto-generates supplier purchase orders (PO).' },
             { icon: 'fas fa-user-shield', title: 'Anti-Theft Void & Audit Trail', desc: 'Price overrides, voids and drawer opens logged with supervisor PIN; owner alerts.' },
-            { icon: 'fas fa-book-bookmark', title: 'Smart ණය පොත (Credit Ledger)', desc: 'Credit limits, overdue aging & SMS reminders sent under YOUR Business Name.' },
+            { icon: 'fas fa-book-bookmark', title: 'Smart Credit Ledger', desc: 'Credit limits, overdue aging & SMS reminders sent under YOUR Business Name.' },
             { icon: 'fab fa-whatsapp', title: 'Branded SMS & WhatsApp Bills', desc: 'Send receipts & promo SMS with YOUR official Business Name as the Sender ID.' },
             { icon: 'fas fa-boxes-stacked', title: 'Batch, Expiry & FEFO Inventory', desc: 'FIFO/FEFO stock rotation, expiry countdown radar & supplier damaged returns.' },
             { icon: 'fas fa-mobile-screen-button', title: 'Live Owner Mobile Portal', desc: 'Monitor real-time sales, gross profit margin %, and cashier shifts anywhere.' },
-            { icon: 'fas fa-receipt', title: '80mm Thermal & Split Tender', desc: 'High-speed auto-cut print in Sinhala/English + Split Cash, Card & LankaQR.' }
+            { icon: 'fas fa-receipt', title: '80mm Thermal & Split Tender', desc: 'High-speed auto-cut thermal printing + Split Cash, Card & Digital QR.' }
         ],
         items: [
             { name: 'Samba Rice 1Kg', stock: '150 kg', price: 'Rs. 240' },
@@ -385,7 +385,7 @@ const POS_INDUSTRIES = {
             { icon: 'fas fa-calendar-xmark', title: 'Batch & Expiry Date Radar', desc: 'Early warning alerts for expiring batches; prevents dispensing expired items.' },
             { icon: 'fas fa-file-medical', title: 'Doctor Prescription Archiving', desc: 'Capture and link doctor prescriptions to patient health records digitally.' },
             { icon: 'fas fa-pills', title: 'Blister Pack & Strip Breakdown', desc: 'Sell by box, strip, or individual tablet with automatic inventory conversion.' },
-            { icon: 'fas fa-book-bookmark', title: 'Patient Credit Ledger (ණය පොත)', desc: 'Track regular patient medication dues with automated SMS reminder alerts.' },
+            { icon: 'fas fa-book-bookmark', title: 'Patient Credit Ledger', desc: 'Track regular patient medication dues with automated SMS reminder alerts.' },
             { icon: 'fab fa-whatsapp', title: 'Branded SMS & WhatsApp Dosage', desc: 'Send dosage schedules & refill SMS with YOUR Pharmacy Name as the sender.' },
             { icon: 'fas fa-truck-ramp-box', title: 'Supplier GRN & Auto-Reorder', desc: 'Generate purchase orders (PO) when stock hits minimum safety levels.' },
             { icon: 'fas fa-shield-virus', title: 'Schedule Drug Audit Logs', desc: 'Secure tracking and supervisor approval for regulated narcotics & antibiotics.' },
@@ -456,7 +456,7 @@ const POS_INDUSTRIES = {
             { icon: 'fas fa-clipboard-list', title: 'Job Sheets & Work Orders', desc: 'Create custom printing/design job tickets with deadlines and technical specs.' },
             { icon: 'fas fa-hand-holding-dollar', title: 'Advance Deposits & Balance Tabs', desc: 'Collect advance payments and automatically generate balance bills upon delivery.' },
             { icon: 'fas fa-calculator', title: 'Custom Measurement Pricing', desc: 'Calculate dynamic pricing for flex banners (sq ft) and bulk paper batches.' },
-            { icon: 'fas fa-book-bookmark', title: 'Corporate Client Ledger (ණය පොත)', desc: 'Track credit accounts for recurring corporate business clients with terms.' },
+            { icon: 'fas fa-book-bookmark', title: 'Corporate Client Ledger', desc: 'Track credit accounts for recurring corporate business clients with terms.' },
             { icon: 'fab fa-whatsapp', title: 'Branded SMS & WhatsApp Estimates', desc: 'Send estimates, receipts & completion SMS under YOUR official Business Name.' },
             { icon: 'fas fa-truck', title: 'Delivery & Proof of Handover', desc: 'Mark jobs as Printed, Quality Checked, and Dispatched with digital signatures.' },
             { icon: 'fas fa-clock', title: 'Milestone Progress Tracker', desc: 'Keep track of designer/technician hours and project delivery deadlines.' },
@@ -1392,7 +1392,7 @@ const APP_INDUSTRIES = {
             { icon: 'fas fa-print text-emerald-600', title: 'Bluetooth Belt-Clip Printing', desc: 'Print official VAT/SVAT invoices instantly at the shop counter.' },
             { icon: 'fas fa-wifi-slash text-indigo-600', title: '100% Offline Database Sync', desc: 'Bill retail shops in rural signal deadzones with instant local database saves.' },
             { icon: 'fas fa-truck-ramp-box text-amber-600', title: 'Lorry Stock Reconciliation', desc: 'Morning dispatch vs evening unsold returns; zero unexplained inventory leaks.' },
-            { icon: 'fas fa-book-bookmark text-rose-600', title: 'Dealer Credit Aging ණය පොත', desc: 'Display shop overdue balance before granting new credit terms.' }
+            { icon: 'fas fa-book-bookmark text-rose-600', title: 'Dealer Credit Aging Ledger', desc: 'Display shop overdue balance before granting new credit terms.' }
         ],
         items: [
             { icon: 'fas fa-box text-indigo-600', name: 'Biscuits Carton (24 Packs)', sub: 'Route Gall-Matara · Tier 1', price: 'Rs. 32,400' },

@@ -6,6 +6,13 @@
       var target = window.location.pathname.replace(/\/index\.html$/, '/') + window.location.search + window.location.hash;
       window.location.replace(target);
     }
+    (function () {
+      var q = new URLSearchParams(window.location.search).get('holiday');
+      var now = new Date(), m = now.getMonth(), d = now.getDate();
+      var active = q === '1' ? true : (q === '0' ? false : (m === 11 || (m === 0 && d <= 7)));
+      window.PIXEL_HOLIDAY_ACTIVE = active;
+      if (active) document.documentElement.classList.add('pixel-holiday-active');
+    })();
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -57,8 +64,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="../tailwind.min.css?v=xmas30" />
-  <link rel="stylesheet" href="../styles.css?v=xmas30" />
+  <link rel="stylesheet" href="../tailwind.min.css?v=xmas32" />
+  <link rel="stylesheet" href="../styles.css?v=xmas32" />
 
   <!-- Structured Data: Service, BreadcrumbList, CreativeWork & Organization -->
   <script type="application/ld+json">
@@ -261,7 +268,7 @@
               <i class="fas fa-globe"></i>
               <span>CUSTOM WEB DESIGN &amp; DEVELOPMENT · SRI LANKA</span>
             </div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-700 shadow-xs">
+            <div class="holiday-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-700 shadow-xs">
               <span>🎄✨</span>
               <span>Merry Christmas &amp; Happy 2027</span>
             </div>
@@ -790,7 +797,7 @@
       </div>
 
       <div class="pt-8 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>&copy; 2026 Pixel by Maliya. All rights reserved. <span class="text-emerald-400 font-semibold">🎄 Merry Christmas &amp; Happy 2027!</span></div>
+        <div>&copy; 2026 Pixel by Maliya. All rights reserved. <span class="holiday-only text-emerald-400 font-semibold">🎄 Merry Christmas &amp; Happy 2027!</span></div>
         <div class="flex items-center gap-4">
           <a href="../" class="hover:text-slate-400">Home</a>
           <a href="../web-design/" class="hover:text-slate-400">Web Design</a>
@@ -801,7 +808,7 @@
     </div>
   </footer>
 
-  <script defer src="../js/premium-snow.js?v=xmas29"></script>
-  <script defer src="../js/christmas-theme.js?v=xmas29"></script>
+  <script defer src="../js/premium-snow.js?v=xmas32"></script>
+  <script defer src="../js/christmas-theme.js?v=xmas32"></script>
 </body>
 </html>

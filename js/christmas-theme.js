@@ -95,6 +95,7 @@
   }
 
   function init() {
+    if (window.PIXEL_HOLIDAY_ACTIVE === false) return;
     initSnowEngine();
     initWelcomeModal();
   }

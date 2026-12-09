@@ -33,13 +33,25 @@ html:not(.dark) body {
 /* ---------- Backgrounds ---------- */
 html.dark .app-bg {
   background:
+    radial-gradient(850px 460px at 50% -10%, rgb(var(--primary-rgb) / 0.14), transparent 60%),
+    #060a15;
+}
+
+html:not(.dark) .app-bg {
+  background:
+    radial-gradient(850px 460px at 50% -10%, rgb(var(--primary-rgb) / 0.07), transparent 60%),
+    #f1f5f9;
+}
+
+html.pixel-holiday-active.dark .app-bg {
+  background:
     radial-gradient(850px 460px at 0% -5%, rgba(220, 38, 38, 0.16), transparent 60%),
     radial-gradient(850px 460px at 100% 0%, rgba(16, 185, 129, 0.16), transparent 60%),
     radial-gradient(700px 500px at 50% 105%, rgb(var(--primary-rgb) / 0.12), transparent 60%),
     #060a15;
 }
 
-html:not(.dark) .app-bg {
+html.pixel-holiday-active:not(.dark) .app-bg {
   background:
     radial-gradient(850px 460px at 0% -5%, rgba(220, 38, 38, 0.09), transparent 60%),
     radial-gradient(850px 460px at 100% 0%, rgba(16, 185, 129, 0.10), transparent 60%),
@@ -315,17 +327,20 @@ html:not(.dark) .hero-banner {
 }
 
 /* Report Dropdown Readability in Light & Dark Mode */
-html.dark #rep-shop-select option {
+html.dark #rep-shop-select option,
+html.dark #rep-currency-select option {
   background-color: #0f172a;
   color: #f8fafc;
 }
 html:not(.dark) #rep-shop-select,
+html:not(.dark) #rep-currency-select,
 html:not(.dark) #rep-date-input {
   color: #0f172a !important;
   background-color: transparent !important;
   border-color: transparent !important;
 }
-html:not(.dark) #rep-shop-select option {
+html:not(.dark) #rep-shop-select option,
+html:not(.dark) #rep-currency-select option {
   background-color: #ffffff;
   color: #0f172a;
 }
@@ -469,9 +484,31 @@ html:not(.dark) .modal-box {
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15) !important;
 }
 
+html:not(.pixel-holiday-active) .landing-bg {
+  background: #f8fafc;
+}
+html.dark:not(.pixel-holiday-active) .landing-bg {
+  background:
+    radial-gradient(850px 520px at 50% 0%, rgba(99, 102, 241, 0.14), transparent 60%),
+    #05070f;
+}
+
 /* =====================================================================
-   CHRISTMAS 2026 FESTIVE POS THEME (LIGHT & DARK MODE READY)
+   SEASONAL HOLIDAY AUTO-EXPIRY + VELVET LUXURY THEME
    ===================================================================== */
+html:not(.pixel-holiday-active) .holiday-only {
+  display: none !important;
+}
+html.pixel-holiday-active .normal-only {
+  display: none !important;
+}
+html:not(.pixel-holiday-active) .pos-biz-card-xmas::after {
+  display: none !important;
+}
+html:not(.pixel-holiday-active) .pos-xmas-sidebar-trim {
+  border-top: none !important;
+  border-image: none !important;
+}
 
 /* Luxury HiDPI Canvas Snowfall Overlay */
 #pos-snow-layer {
@@ -518,9 +555,9 @@ body.pos-snow-paused #pos-snow-layer {
   100% { background-position: 100% 50%; }
 }
 
-/* Velvet Burgundy + Forest Emerald Festive Banners (Executive Luxury Contrast) */
-.pos-xmas-festive-banner,
-.pos-xmas-hero-banner {
+/* Velvet Burgundy + Forest Emerald Festive Banners (Active During Holiday Window Only) */
+html.pixel-holiday-active .pos-xmas-festive-banner,
+html.pixel-holiday-active .pos-xmas-hero-banner {
   background:
     radial-gradient(420px 200px at 0% 0%, rgba(251, 191, 36, 0.18), transparent 65%),
     radial-gradient(460px 220px at 100% 100%, rgba(16, 185, 129, 0.28), transparent 65%),
@@ -530,23 +567,39 @@ body.pos-snow-paused #pos-snow-layer {
   color: #ffffff !important;
 }
 
-.pos-xmas-festive-banner h1,
-.pos-xmas-festive-banner h2,
-.pos-xmas-festive-banner h3,
-.pos-xmas-festive-banner #dash-hero-title,
-.pos-xmas-festive-banner #dash-today-date {
+html.pixel-holiday-active .pos-xmas-festive-banner h1,
+html.pixel-holiday-active .pos-xmas-festive-banner h2,
+html.pixel-holiday-active .pos-xmas-festive-banner h3,
+html.pixel-holiday-active .pos-xmas-festive-banner #dash-hero-title,
+html.pixel-holiday-active .pos-xmas-festive-banner #dash-today-date {
   color: #ffffff !important;
 }
 
-.pos-xmas-festive-banner .text-slate-400,
-.pos-xmas-festive-banner .text-slate-300,
-.pos-xmas-festive-banner .xmas-subtext {
+html.pixel-holiday-active .pos-xmas-festive-banner .text-slate-400,
+html.pixel-holiday-active .pos-xmas-festive-banner .text-slate-300,
+html.pixel-holiday-active .pos-xmas-festive-banner .xmas-subtext {
   color: rgba(255, 255, 255, 0.88) !important;
 }
 
-.pos-xmas-festive-banner #dash-hero-eyebrow,
-.pos-xmas-festive-banner .xmas-gold-text {
+html.pixel-holiday-active .pos-xmas-festive-banner #dash-hero-eyebrow,
+html.pixel-holiday-active .pos-xmas-festive-banner .xmas-gold-text {
   color: #fde68a !important;
+}
+
+html:not(.pixel-holiday-active) #tab-dashboard .hero-banner .xmas-gold-text {
+  color: var(--primary) !important;
+}
+html:not(.pixel-holiday-active) #tab-dashboard .hero-banner .xmas-subtext {
+  color: #64748b !important;
+}
+html.dark:not(.pixel-holiday-active) #tab-dashboard .hero-banner .xmas-subtext {
+  color: #94a3b8 !important;
+}
+html:not(.pixel-holiday-active) #tab-dashboard .hero-banner .text-white-force {
+  color: #0f172a !important;
+}
+html.dark:not(.pixel-holiday-active) #tab-dashboard .hero-banner .text-white-force {
+  color: #ffffff !important;
 }
 
 .pos-xmas-tree-svg {

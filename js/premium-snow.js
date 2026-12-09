@@ -228,8 +228,8 @@
     var storageKey = cfg.storageKey || 'pixel_xmas_snow_paused';
     var zIndex = cfg.zIndex || 48;
 
-    if (prefersReducedMotion()) {
-      return { setPaused: function () {}, isPaused: function () { return true; } };
+    if (global.PIXEL_HOLIDAY_ACTIVE === false || prefersReducedMotion()) {
+      return { setPaused: function () {}, isPaused: function () { return true; }, particleCount: function () { return 0; } };
     }
 
     var existing = document.getElementById(canvasId);

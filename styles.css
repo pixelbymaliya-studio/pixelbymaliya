@@ -764,7 +764,19 @@ body:has(.fixed.inset-0[id$="-modal"]:not(.hidden)) #pixel-cookie-consent {
   box-shadow: 0 14px 30px -5px rgba(16, 185, 129, 0.45), 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
-/* ==================== CHRISTMAS 2026 FESTIVE & WELCOME EXPERIENCE ==================== */
+/* ==================== SEASONAL AUTO-EXPIRY & LUXURY ACCENTS ==================== */
+html:not(.pixel-holiday-active) .holiday-only {
+  display: none !important;
+}
+
+html.pixel-holiday-active .normal-only {
+  display: none !important;
+}
+
+html:not(.pixel-holiday-active) .xmas-garland-navbar::before {
+  display: none !important;
+}
+
 .xmas-garland-navbar {
   position: relative;
 }

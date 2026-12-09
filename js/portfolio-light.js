@@ -37,10 +37,10 @@
     "id": "97VIYHbxnEbjDwlShRaR",
     "storagePath": "",
     "type": "graphic",
-    "description": "Fresh salad range එකට clean, healthy & premium look එකක් දෙන්න try කරපු design series එකක්.",
+    "description": "A clean, vibrant, and health-focused social media design series crafted for the Healthy Bites fresh salad line.",
     "category": "social-media",
     "image": "https://i.ibb.co/13XCDy5/3.jpg",
-    "title": "Healthy Bites Mawanella වෙනුවෙන් කරපු අලුත්ම Social Media Design Set එක 🥗✨",
+    "title": "Healthy Bites — Fresh Salad Social Media Design Series 🥗✨",
     "createdAt": 1780337175626,
     "images": [
       "https://i.ibb.co/13XCDy5/3.jpg",
@@ -426,10 +426,10 @@
   {
     "id": "G5fOEpL3Sdutgx9GTSyB",
     "storagePath": "",
-    "description": "Incraft Sofa වෙනුවෙන් අප නිර්මාණය කළ මේ නවීන පන්නයේ Visiting Card එකේ තිබෙන්නේ පිරිසිදු (Clean), වෘත්තීය (Professional) සහ ආකර්ෂණීය නිමාවක්. ඔබේ ව්‍යාපාරයේ ගෞරවය රැකෙන විදිහට ලස්සනම design එකක් කරගන්න අදම අපිට කතා කරන්න.",
+    "description": "A clean, modern, and executive visiting card system crafted for Incraft Sofa with crisp typography and premium print finishing.",
     "storagePaths": [],
     "type": "graphic",
-    "title": "First Impression එක තමයි හොඳම Impression එක! 🤝✨",
+    "title": "First Impression Is Everything — Incraft Corporate Card 🤝✨",
     "images": [
       "https://i.ibb.co/4R2Z4nXt/Business-Card-Mockup-2.jpg",
       "https://i.ibb.co/C56P5n6B/PXL-20260202-120311573-MP.jpg",
@@ -449,9 +449,9 @@
       "https://i.ibb.co/fYD0WmSC/PXL-20260209-185758878.jpg",
       "https://i.ibb.co/pvhYVc2g/PXL-20260209-185752572.jpg"
     ],
-    "title": "Downsouth Car Rental වෙනුවෙන් කළ නවතම නිර්මාණය! 🚗✨",
+    "title": "Downsouth Car Rental — Brand Identity & Card Design 🚗✨",
     "storagePaths": [],
-    "description": "ඔබේ ව්‍යාපාරයේ අනන්‍යතාවය විදහාපාන උසස් තත්ත්වයේ Visiting Cards දැන් අපෙන්. පාරිභෝගිකයාගේ අවශ්‍යතාවය පරිදි ඉතා ආකර්ෂණීය ලෙස නිර්මාණය කර, උසස්ම ප්‍රමිතියට මුද්‍රණය කර දිවයින පුරා බෙදාහැරීමට අප සූදානම්.",
+    "description": "Custom luxury visiting cards engineered for high brand recall, sharp print clarity, and modern corporate presentation.",
     "image": "https://i.ibb.co/5WfkWY5P/PXL-20260209-185723338.jpg",
     "storagePath": "",
     "createdAt": 1772356725765,

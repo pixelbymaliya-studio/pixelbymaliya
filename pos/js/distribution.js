@@ -2618,7 +2618,7 @@ function distRenderCheques(c) {
       <div>
         <h3 class="text-base font-black text-white flex items-center gap-2">
           <i class="fa-solid fa-money-check text-sky-400"></i> Cheques &amp; PDC Management
-          <span class="text-xs px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-normal">චෙක්පත් කළමනාකරණය</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-normal">PDC Registry</span>
         </h3>
         <p class="text-xs text-slate-400">Post-Dated Cheques (PDCs) · Realization tracking · Retailer inward &amp; Supplier outward · Banking slips · Bounced recovery</p>
       </div>
@@ -2819,7 +2819,7 @@ function distRenderInwardTabHtml(list, today) {
               <th class="px-3 py-2.5">Drawee Bank &amp; Branch</th>
               <th class="px-3 py-2.5">Retailer / Drawer</th>
               <th class="px-3 py-2.5">Cheque Date</th>
-              <th class="px-3 py-2.5">Realize Date (කල්පිරෙන දිනය)</th>
+              <th class="px-3 py-2.5">Realize Date</th>
               <th class="px-3 py-2.5">Invoice</th>
               <th class="px-3 py-2.5 text-right">Amount</th>
               <th class="px-3 py-2.5">Status</th>
@@ -2962,7 +2962,7 @@ function distRenderOutwardTabHtml(list, today) {
               <th class="px-3 py-2.5">Our Bank Account</th>
               <th class="px-3 py-2.5">Supplier / Payee</th>
               <th class="px-3 py-2.5">Cheque Date</th>
-              <th class="px-3 py-2.5">Realize Date (කල්පිරෙන දිනය)</th>
+              <th class="px-3 py-2.5">Realize Date</th>
               <th class="px-3 py-2.5">PO / Bill Ref</th>
               <th class="px-3 py-2.5 text-right">Amount (Payable)</th>
               <th class="px-3 py-2.5">Status</th>
@@ -3217,7 +3217,7 @@ function distRenderBouncedTabHtml(bouncedList) {
             <i class="fa-solid fa-ban"></i>
           </div>
           <div>
-            <h4 class="font-bold text-white text-sm">Bounced Cheque Recovery Register (රිලර්න් වූ චෙක්පත්)</h4>
+            <h4 class="font-bold text-white text-sm">Bounced Cheque Recovery Register</h4>
             <p class="text-xs text-rose-200/80">When a cheque bounces, retailer ledger balance is automatically re-opened and bank return fee added.</p>
           </div>
         </div>
@@ -3645,7 +3645,7 @@ function distOpenRealizeModal(id) {
     <div class="glass-panel w-full max-w-md rounded-3xl overflow-hidden shadow-2xl" style="animation: popIn 0.3s forwards">
       <div class="px-6 py-4 flex justify-between items-center border-b border-white/10 bg-slate-900/50">
         <h3 class="font-bold text-base text-white flex items-center gap-2">
-          <i class="fa-solid fa-circle-check text-emerald-400"></i> Realize &amp; Clear Cheque (මුදල් බැර කිරීම)
+          <i class="fa-solid fa-circle-check text-emerald-400"></i> Realize &amp; Clear Cheque
         </h3>
         <button onclick="distCloseRealizeModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -3752,7 +3752,7 @@ function distOpenBounceModal(id) {
     <div class="glass-panel w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-rose-500/30" style="animation: popIn 0.3s forwards">
       <div class="px-6 py-4 flex justify-between items-center border-b border-rose-500/20 bg-rose-950/40">
         <h3 class="font-bold text-base text-rose-300 flex items-center gap-2">
-          <i class="fa-solid fa-triangle-exclamation text-rose-400"></i> Mark Cheque as Bounced (චෙක් රිටර්න්)
+          <i class="fa-solid fa-triangle-exclamation text-rose-400"></i> Mark Cheque as Bounced
         </h3>
         <button onclick="distCloseBounceModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -3965,7 +3965,7 @@ function distOpenViewChequeModal(id) {
       <div class="px-6 py-4 flex justify-between items-center border-b border-white/10 bg-slate-900/60">
         <div>
           <h3 class="font-bold text-base text-white flex items-center gap-2">
-            <i class="fa-solid fa-money-check text-sky-400"></i> Official Cheque Voucher (චෙක්පත් පෙරදසුන)
+            <i class="fa-solid fa-money-check text-sky-400"></i> Official Cheque Voucher
           </h3>
           <p class="text-[11px] text-slate-400">LankaClear Standard Formatted Cheque Slip</p>
         </div>
@@ -4004,7 +4004,7 @@ function distOpenViewChequeModal(id) {
               <p class="text-[11px] font-semibold text-slate-600 tracking-wide">${dEsc(ch.branch || 'Kadawatha Branch')} · SRI LANKA</p>
             </div>
             <div class="text-right">
-              <span class="text-[9px] uppercase font-bold text-slate-500 block">Date / දිනය</span>
+              <span class="text-[9px] uppercase font-bold text-slate-500 block">Issue Date</span>
               <div class="inline-flex gap-1 mt-0.5 font-mono font-bold text-xs bg-white border border-slate-400 px-2 py-1 rounded">
                 ${cDate.split('-').reverse().join(' / ')}
               </div>
@@ -4014,13 +4014,13 @@ function distOpenViewChequeModal(id) {
           <!-- Pay Line -->
           <div class="space-y-3 text-xs mb-4">
             <div class="flex items-center gap-2 border-b border-dotted border-slate-400 pb-1">
-              <span class="font-bold text-slate-700 min-w-[70px]">Pay කාටද:</span>
+              <span class="font-bold text-slate-700 min-w-[70px]">Pay To:</span>
               <span class="font-extrabold text-sm text-slate-900 flex-1 tracking-wide">${dEsc(ch.payee_name || 'Pixel POS Distributor')}</span>
-              <span class="text-[10px] text-slate-500 font-semibold">Or Bearer හෝ දරන්නා</span>
+              <span class="text-[10px] text-slate-500 font-semibold">Or Bearer</span>
             </div>
 
             <div class="flex items-start gap-2 border-b border-dotted border-slate-400 pb-1">
-              <span class="font-bold text-slate-700 min-w-[70px]">Rupees රුපියල්:</span>
+              <span class="font-bold text-slate-700 min-w-[70px]">Amount In Words:</span>
               <span class="font-bold text-xs text-slate-800 flex-1 italic leading-snug">${amtWords}</span>
             </div>
           </div>
@@ -4030,7 +4030,7 @@ function distOpenViewChequeModal(id) {
             <div>
               <div class="text-[10px] font-bold text-slate-600 flex items-center gap-1">
                 <i class="fa-solid fa-calendar-check text-sky-700"></i>
-                <span>Realization Date (කල්පිරෙන දිනය):</span>
+                <span>Realization Date:</span>
                 <span class="font-mono text-slate-900 font-extrabold text-xs ml-1">${rDate}</span>
               </div>
               <div class="text-[9px] text-slate-500 mt-1">
@@ -4098,7 +4098,7 @@ function distOpenDepositSlipModal(ids, bankId, slipRef, date) {
       <div class="px-6 py-4 flex justify-between items-center border-b border-white/10 bg-slate-900/60">
         <div>
           <h3 class="font-bold text-base text-white flex items-center gap-2">
-            <i class="fa-solid fa-receipt text-teal-400"></i> Bank Cheque Deposit Slip (බැංකු තැන්පතු පත්‍රිකාව)
+            <i class="fa-solid fa-receipt text-teal-400"></i> Bank Cheque Deposit Slip
           </h3>
           <p class="text-[11px] text-slate-400">LankaClear Compliant Cheque Deposit Summary</p>
         </div>
@@ -4150,7 +4150,7 @@ function distOpenDepositSlipModal(ids, bankId, slipRef, date) {
             </tbody>
             <tfoot>
               <tr class="border-t-2 border-slate-900 font-bold text-sm">
-                <td colspan="5" class="py-2 text-right">TOTAL DEPOSIT (මුළු එකතුව):</td>
+                <td colspan="5" class="py-2 text-right">TOTAL DEPOSIT:</td>
                 <td class="py-2 text-right font-mono font-black text-base text-slate-950">${Number(total).toLocaleString('en-LK', { minimumFractionDigits: 2 })}</td>
               </tr>
             </tfoot>

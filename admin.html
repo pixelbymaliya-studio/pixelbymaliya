@@ -630,7 +630,7 @@
                 console.error('Login error:', e);
                 let msg = e.message || 'Authentication failed.';
                 if (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found') {
-                    msg = 'Invalid email or password. Password එක: pixelmaliya2025';
+                    msg = 'Invalid email or password. Please verify your credentials.';
                 } else if (e.code === 'auth/too-many-requests') {
                     msg = 'Too many failed attempts. Please try again in 2 minutes.';
                 } else if (e.code === 'auth/network-request-failed') {
@@ -1128,7 +1128,7 @@
             if (!title) {
                 document.getElementById('projTitle')?.classList.add('field-error');
                 document.getElementById('projTitle')?.focus();
-                showToast('Please enter a Project Title! (පළමුව Website එකේ නම ඇතුළත් කරන්න)', 'error');
+                showToast('Please enter a Project Title!', 'error');
                 return;
             }
 
@@ -1146,7 +1146,7 @@
 
                 if (!validUrls.length && currentAdminTab !== 'video') {
                     document.getElementById('urlInputsList')?.classList.add('field-error');
-                    showToast('Please paste at least one Image URL! (Image URL එකක් ඇතුළත් කරන්න)', 'error');
+                    showToast('Please paste at least one Image URL!', 'error');
                     return;
                 }
 
@@ -1225,7 +1225,7 @@
                 }
 
                 document.getElementById('imageDropZone')?.classList.add('field-error');
-                showToast('Please upload at least one image! (පින්තූරයක් තෝරන්න / Upload කරන්න)', 'error');
+                showToast('Please upload at least one image!', 'error');
                 return;
             }
 
