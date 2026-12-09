@@ -1,6 +1,6 @@
 // =====================================================================
 // PIXEL BY MALIYA POS — CHRISTMAS 2026 FESTIVE ENGINE
-// Lightweight Snowfall + Twinkling Fairy Lights + Festive Welcome Toasts
+// Vivid Snowfall + Hanging Twinkling Lights + Festive Greeting Toasts
 // =====================================================================
 (function () {
   'use strict';
@@ -20,8 +20,8 @@
     layer.setAttribute('aria-hidden', 'true');
 
     const isMobile = window.innerWidth < 768;
-    const count = isMobile ? 12 : 24;
-    const glyphs = ['❄', '❅', '❆', '✦'];
+    const count = isMobile ? 16 : 30;
+    const glyphs = ['❄', '❅', '❆', '❄', '✦'];
 
     for (let i = 0; i < count; i++) {
       const el = document.createElement('span');
@@ -29,10 +29,10 @@
       el.textContent = glyphs[i % glyphs.length];
 
       const left = ((i * (100 / count)) + Math.random() * 4) % 98;
-      const size = isMobile ? (10 + Math.random() * 6) : (11 + Math.random() * 10);
-      const fallDur = 8 + Math.random() * 10;
+      const size = isMobile ? (12 + Math.random() * 8) : (14 + Math.random() * 11);
+      const fallDur = 7 + Math.random() * 9;
       const swayDur = 3 + Math.random() * 3;
-      const delay = -(Math.random() * 12);
+      const delay = -(Math.random() * 14);
 
       el.style.left = left.toFixed(1) + 'vw';
       el.style.fontSize = size.toFixed(0) + 'px';
@@ -69,28 +69,27 @@
     } catch (_) {}
     syncSnowButtons();
     if (typeof toast === 'function') {
-      toast(paused ? 'Snow effect paused' : '🎄 Snowfall activated!', 'info');
+      toast(paused ? 'Snowfall paused' : '🎄 Merry Christmas! Snowfall On ❄️', 'info');
     }
   };
 
   window.showPosChristmasGreeting = function (storeName) {
     const label = storeName || 'Pixel POS';
     if (typeof toast === 'function') {
-      toast(`🎄 Merry Christmas 2026! Welcome to ${label} Festive Edition ✨`, 'success');
+      toast(`🎄 Merry Christmas 2026! සුබ නත්තලක්! Welcome to ${label} 🎅`, 'success');
     }
   };
 
-  // Build clean CSS twinkling fairy lights strips inside designated containers
   function initFairyLights() {
     const colors = ['red', 'gold', 'emerald', 'sky'];
     document.querySelectorAll('[data-pos-lights]').forEach(host => {
       if (host.dataset.rendered) return;
       host.dataset.rendered = '1';
-      const count = host.dataset.posLights === 'compact' ? 14 : 26;
+      const count = 24;
       let html = '';
       for (let i = 0; i < count; i++) {
         const c = colors[i % colors.length];
-        const delay = (i * 0.22).toFixed(2);
+        const delay = (i * 0.16).toFixed(2);
         html += `<span class="pos-bulb pos-bulb-${c}" style="animation-delay:${delay}s"></span>`;
       }
       host.innerHTML = html;

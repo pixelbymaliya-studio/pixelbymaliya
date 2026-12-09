@@ -771,7 +771,7 @@ function renderLanding() {
     const isDist = id === 'distribution';
     return `
       <button onclick="${isDist ? "window.location.href='../distribution/index.html'" : `chooseBusiness('${id}')`}"
-        class="biz-card group relative overflow-hidden rounded-3xl p-6 text-left border ${isDist ? 'border-emerald-500/50 bg-gradient-to-b from-slate-900 via-slate-900 to-emerald-950/40 ring-1 ring-emerald-500/30' : 'border-white/10 bg-slate-900/70'} backdrop-blur-xl transition-all duration-300 hover:-translate-y-2"
+        class="biz-card pos-biz-card-xmas group relative overflow-hidden rounded-3xl p-6 text-left border ${isDist ? 'border-emerald-500/50 bg-gradient-to-b from-slate-900 via-slate-900 to-emerald-950/40 ring-1 ring-emerald-500/30' : 'border-white/10 bg-slate-900/70'} backdrop-blur-xl transition-all duration-300 hover:-translate-y-2"
         style="animation: fadeUp 0.6s ${i * 0.06}s both; --biz-glow: ${isDist ? '16 185 129' : b.theme.primaryRgb}">
         <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full opacity-30 blur-2xl transition-opacity duration-300 group-hover:opacity-60"
              style="background: radial-gradient(circle, ${isDist ? '#10b981' : b.theme.primary}, transparent 70%)"></div>
