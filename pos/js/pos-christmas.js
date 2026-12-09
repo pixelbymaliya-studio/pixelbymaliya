@@ -1,54 +1,24 @@
 // =====================================================================
 // PIXEL BY MALIYA POS — CHRISTMAS 2026 FESTIVE ENGINE
-// Vivid Snowfall + Hanging Twinkling Lights + Festive Greeting Toasts
+// Luxury HiDPI Snowfall + Hanging Twinkling Lights + Greeting Toasts
 // =====================================================================
 (function () {
   'use strict';
 
   const POS_SNOW_KEY = 'pixel_pos_xmas_snow_paused';
-
-  function prefersReducedMotion() {
-    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
+  let posSnowCtrl = null;
 
   function initPosSnow() {
-    if (prefersReducedMotion()) return;
-    if (document.getElementById('pos-snow-layer')) return;
-
-    const layer = document.createElement('div');
-    layer.id = 'pos-snow-layer';
-    layer.setAttribute('aria-hidden', 'true');
-
-    const isMobile = window.innerWidth < 768;
-    const count = isMobile ? 16 : 30;
-    const glyphs = ['❄', '❅', '❆', '❄', '✦'];
-
-    for (let i = 0; i < count; i++) {
-      const el = document.createElement('span');
-      el.className = 'pos-snowflake';
-      el.textContent = glyphs[i % glyphs.length];
-
-      const left = ((i * (100 / count)) + Math.random() * 4) % 98;
-      const size = isMobile ? (12 + Math.random() * 8) : (14 + Math.random() * 11);
-      const fallDur = 7 + Math.random() * 9;
-      const swayDur = 3 + Math.random() * 3;
-      const delay = -(Math.random() * 14);
-
-      el.style.left = left.toFixed(1) + 'vw';
-      el.style.fontSize = size.toFixed(0) + 'px';
-      el.style.animationDuration = fallDur.toFixed(1) + 's, ' + swayDur.toFixed(1) + 's';
-      el.style.animationDelay = delay.toFixed(1) + 's, ' + (delay / 2).toFixed(1) + 's';
-      layer.appendChild(el);
+    if (window.PixelPremiumSnow) {
+      posSnowCtrl = window.PixelPremiumSnow.mount({
+        canvasId: 'pos-snow-layer',
+        pausedClass: 'pos-snow-paused',
+        storageKey: POS_SNOW_KEY,
+        zIndex: 120,
+        desktopCount: 84,
+        mobileCount: 42
+      });
     }
-
-    document.body.appendChild(layer);
-
-    try {
-      if (localStorage.getItem(POS_SNOW_KEY) === '1') {
-        document.body.classList.add('pos-snow-paused');
-      }
-    } catch (_) {}
-
     syncSnowButtons();
   }
 
@@ -62,14 +32,18 @@
   }
 
   window.togglePosSnow = function () {
-    document.body.classList.toggle('pos-snow-paused');
-    const paused = document.body.classList.contains('pos-snow-paused');
-    try {
-      localStorage.setItem(POS_SNOW_KEY, paused ? '1' : '0');
-    } catch (_) {}
+    const nextPaused = !document.body.classList.contains('pos-snow-paused');
+    if (posSnowCtrl && typeof posSnowCtrl.setPaused === 'function') {
+      posSnowCtrl.setPaused(nextPaused);
+    } else {
+      document.body.classList.toggle('pos-snow-paused', nextPaused);
+      try {
+        localStorage.setItem(POS_SNOW_KEY, nextPaused ? '1' : '0');
+      } catch (_) {}
+    }
     syncSnowButtons();
     if (typeof toast === 'function') {
-      toast(paused ? 'Snowfall paused' : '🎄 Merry Christmas! Snowfall On ❄️', 'info');
+      toast(nextPaused ? 'Snowfall paused' : '🎄 Merry Christmas! Luxury Snowfall On ✨', 'info');
     }
   };
 

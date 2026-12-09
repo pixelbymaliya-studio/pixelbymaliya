@@ -355,14 +355,16 @@ html:not(.dark) .modal-box {
    CHRISTMAS 2026 FESTIVE POS THEME (LIGHT & DARK MODE READY)
    ===================================================================== */
 
-/* Vivid Snowfall Overlay */
+/* Luxury HiDPI Canvas Snowfall Overlay */
 #pos-snow-layer {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
   pointer-events: none;
   z-index: 120;
-  overflow: hidden;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.45s ease;
 }
 
 body.pos-snow-paused #pos-snow-layer {
@@ -370,36 +372,10 @@ body.pos-snow-paused #pos-snow-layer {
   visibility: hidden;
 }
 
-.pos-snowflake {
-  position: absolute;
-  top: -8vh;
-  user-select: none;
-  will-change: transform;
-  animation-name: posSnowFall, posSnowSway;
-  animation-timing-function: linear, ease-in-out;
-  animation-iteration-count: infinite, infinite;
-}
-
-html.dark .pos-snowflake {
-  color: #f0f9ff;
-  text-shadow: 0 0 10px rgba(186, 230, 253, 0.9), 0 0 4px #ffffff;
-}
-
-html:not(.dark) .pos-snowflake {
-  color: #0284c7;
-  text-shadow: 0 0 6px #ffffff, 0 0 12px rgba(255, 255, 255, 1), 0 1px 3px rgba(14, 116, 144, 0.3);
-}
-
-@keyframes posSnowFall {
-  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.92; }
-  90% { opacity: 0.85; }
-  100% { transform: translate3d(0, 108vh, 0) rotate(360deg); opacity: 0; }
-}
-
-@keyframes posSnowSway {
-  0%, 100% { margin-left: -18px; }
-  50% { margin-left: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  #pos-snow-layer {
+    display: none !important;
+  }
 }
 
 /* Realistic Glowing Hanging Christmas Fairy Lights Garland */

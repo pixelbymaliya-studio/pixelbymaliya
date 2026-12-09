@@ -856,53 +856,17 @@ body:has(.fixed.inset-0[id$="-modal"]:not(.hidden)) #pixel-cookie-consent {
 #xmas-snow-layer {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
   pointer-events: none;
-  z-index: 45;
-  overflow: hidden;
-  transition: opacity 0.4s ease;
+  z-index: 48;
+  transition: opacity 0.45s ease;
 }
 
 body.xmas-snow-paused #xmas-snow-layer {
   opacity: 0;
   visibility: hidden;
-}
-
-.xmas-snowflake {
-  position: absolute;
-  top: -8vh;
-  color: #BAE6FD;
-  text-shadow: 0 1px 4px rgba(59, 130, 246, 0.35), 0 0 8px rgba(255, 255, 255, 0.9);
-  user-select: none;
-  will-change: transform;
-  animation-name: xmasSnowFall, xmasSnowSway;
-  animation-timing-function: linear, ease-in-out;
-  animation-iteration-count: infinite, infinite;
-}
-
-@keyframes xmasSnowFall {
-  0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.85;
-  }
-  90% {
-    opacity: 0.75;
-  }
-  100% {
-    transform: translate3d(0, 108vh, 0) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@keyframes xmasSnowSway {
-  0%, 100% {
-    margin-left: -14px;
-  }
-  50% {
-    margin-left: 14px;
-  }
 }
 
 #xmas-welcome-modal {
@@ -940,7 +904,7 @@ body.xmas-snow-paused #xmas-snow-layer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xmas-snowflake {
+  #xmas-snow-layer {
     display: none !important;
   }
   .xmas-modal-card {
