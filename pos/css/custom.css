@@ -213,15 +213,133 @@ html:not(.dark) .hero-banner {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
-/* ---------- Receipt print ---------- */
+/* ---------- Receipt & Full A4 Report Print ---------- */
 @media print {
-  body * { visibility: hidden; }
-  #thermal-receipt-modal, #thermal-receipt-modal * { visibility: visible; }
-  #thermal-receipt-modal {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body:not(.printing-full-report) * { visibility: hidden; }
+  body:not(.printing-full-report) #thermal-receipt-modal,
+  body:not(.printing-full-report) #thermal-receipt-modal * { visibility: visible; }
+  body:not(.printing-full-report) #thermal-receipt-modal {
     position: absolute; left: 0; top: 0; width: 80mm; margin: 0; padding: 10px;
     background: #ffffff !important; color: #000000 !important;
   }
+
+  body.printing-full-report,
+  html:has(body.printing-full-report) {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  body.printing-full-report * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  body.printing-full-report #main-app-container,
+  body.printing-full-report #main-app-container > div:not(#sidebar-overlay),
+  body.printing-full-report main {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  body.printing-full-report #landing-screen,
+  body.printing-full-report #mobile-sidebar,
+  body.printing-full-report #sidebar-overlay,
+  body.printing-full-report header,
+  body.printing-full-report #pos-snow-layer,
+  body.printing-full-report #toast-container,
+  body.printing-full-report #receipt-modal,
+  body.printing-full-report #pixel-cookie-consent,
+  body.printing-full-report button[onclick="toggleTheme()"],
+  body.printing-full-report .no-print {
+    display: none !important;
+  }
+  body.printing-full-report #report-printable-sheet {
+    display: block !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    opacity: 1 !important;
+  }
+  body.printing-full-report #report-printable-sheet * {
+    color: #0f172a !important;
+    opacity: 1 !important;
+  }
+  body.printing-full-report .rep-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px !important;
+    overflow: visible !important;
+  }
+  body.printing-full-report .rep-card-flow {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  body.printing-full-report .rep-kpi {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  body.printing-full-report table {
+    width: 100% !important;
+    font-size: 9.5px !important;
+    border-collapse: collapse !important;
+  }
+  body.printing-full-report table thead {
+    display: table-header-group;
+    background: #f1f5f9 !important;
+  }
+  body.printing-full-report table th,
+  body.printing-full-report table td {
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 4px 5px !important;
+    word-break: break-word !important;
+  }
+  body.printing-full-report tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
   .no-print { display: none !important; }
+}
+
+/* Report Dropdown Readability in Light & Dark Mode */
+html.dark #rep-shop-select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+html:not(.dark) #rep-shop-select,
+html:not(.dark) #rep-date-input {
+  color: #0f172a !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+html:not(.dark) #rep-shop-select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Light Mode sharp financial ink contrast inside Reports */
+html:not(.dark) #tab-reports .text-emerald-400,
+html:not(.dark) #tab-reports .text-emerald-300 { color: #047857 !important; }
+html:not(.dark) #tab-reports .text-amber-400,
+html:not(.dark) #tab-reports .text-amber-300 { color: #b45309 !important; }
+html:not(.dark) #tab-reports .text-sky-400 { color: #0369a1 !important; }
+html:not(.dark) #tab-reports .text-rose-400 { color: #be123c !important; }
+html:not(.dark) #tab-reports .rep-kpi {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
 }
 
 /* =====================================================================

@@ -244,6 +244,10 @@ async function loadPayments() {
 
 // ---------- Reports ----------
 async function loadReports() {
+  if (typeof window.renderPosFullReports === 'function') {
+    window.renderPosFullReports();
+    return;
+  }
   const stats = await api.getDashboardStats();
   const rev = Number(stats.totalIncome || 0);
   const exp = Number(stats.totalExpenses || 0);

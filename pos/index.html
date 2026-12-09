@@ -102,7 +102,7 @@
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/custom.css?v=xmas30">
+  <link rel="stylesheet" href="css/custom.css?v=xmas31">
 
 </head>
 <body class="text-slate-900 dark:text-slate-100 antialiased h-screen overflow-hidden transition-colors duration-300">
@@ -141,7 +141,11 @@
           <i class="fa-solid fa-arrow-left"></i>
           <span>Back to Studio Portfolio</span>
         </a>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="window.openPosReportsDirect && window.openPosReportsDirect('restaurant')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white-force shadow-sm text-xs font-extrabold transition-all" title="View Daily, Weekly, Monthly, 6M & Yearly Printable Reports">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            <span>Reports &amp; Print</span>
+          </button>
           <button type="button" onclick="window.togglePosSnow && window.togglePosSnow()" data-pos-snow-btn aria-pressed="true" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 border border-slate-300 dark:border-white/15 shadow-sm text-xs font-bold text-slate-800 dark:text-sky-200 hover:border-sky-400 transition-all">
             <i class="fa-solid fa-snowflake text-sky-500"></i>
             <span class="pos-snow-label">Snow On</span>
@@ -421,11 +425,15 @@
                 </div>
                 <h2 class="text-2xl md:text-3xl font-black text-white-force mt-1" id="dash-hero-title">Store Dashboard</h2>
                 <p class="text-sm xmas-subtext mt-1" id="dash-hero-sub">Season's Greetings! Here is how your business is performing this Christmas &amp; New Year season.</p>
-                <div class="pt-2.5 flex flex-wrap items-center gap-3">
+                <div class="pt-2.5 flex flex-wrap items-center gap-2.5">
                   <button onclick="switchTab('billing')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-emerald-950 hover:bg-amber-100 font-extrabold text-xs shadow-lg transition-all">
                     <i class="fa-solid fa-cash-register text-emerald-700"></i>
                     <span>Open Festive POS Counter</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </button>
+                  <button onclick="switchTab('reports')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 border border-amber-300/40 text-white-force font-extrabold text-xs shadow-md transition-all">
+                    <i class="fa-solid fa-chart-column text-amber-300"></i>
+                    <span>Full Period Reports</span>
                   </button>
                   <span class="text-xs font-extrabold xmas-gold-text">✨ සුබ නත්තලක් &amp; සුබ නව වසරක් වේවා!</span>
                 </div>
@@ -1962,10 +1970,11 @@
   <script src="js/rooms.js?v=xmas26"></script>
   <script src="js/distribution.js?v=xmas26"></script>
   <script src="js/customer360.js?v=xmas26"></script>
-  <script src="js/pages.js?v=xmas26"></script>
-  <script src="js/app.js?v=xmas30"></script>
-  <script src="../js/premium-snow.js?v=xmas30"></script>
-  <script src="js/pos-christmas.js?v=xmas30"></script>
+  <script src="js/pages.js?v=xmas31"></script>
+  <script src="js/reports.js?v=xmas31"></script>
+  <script src="js/app.js?v=xmas31"></script>
+  <script src="../js/premium-snow.js?v=xmas31"></script>
+  <script src="js/pos-christmas.js?v=xmas31"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       if (typeof window.pixelTrackEvent === 'function') {
