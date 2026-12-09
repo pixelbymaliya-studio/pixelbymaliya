@@ -113,10 +113,13 @@ function onBusinessChanged(isFirstLoad) {
   const heroSub = document.getElementById('dash-hero-sub');
   const heroEyebrow = document.getElementById('dash-hero-eyebrow');
   if (heroTitle) heroTitle.innerText = dcfg.title || biz.dashboardLabel || biz.name;
-  if (heroSub) heroSub.innerText = dcfg.sub || `${biz.storeName} • ${biz.tagline}`;
-  if (heroEyebrow) heroEyebrow.innerText = dcfg.eyebrow || (biz.emoji + ' ' + biz.short.toUpperCase());
+  if (heroSub) heroSub.innerText = (dcfg.sub || `${biz.storeName} • ${biz.tagline}`) + ' · 🎄 Wishing you joyful Christmas sales!';
+  if (heroEyebrow) heroEyebrow.innerText = `🎄 FESTIVE EDITION · ${(dcfg.eyebrow || (biz.emoji + ' ' + biz.short.toUpperCase()))}`;
   const today = document.getElementById('dash-today-date');
   if (today) today.innerText = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  if (typeof window.showPosChristmasGreeting === 'function') {
+    setTimeout(() => window.showPosChristmasGreeting(biz.storeName), 350);
+  }
 
   // Dedicated banner for Enterprise Distribution Suite
   let distSuiteBanner = document.getElementById('dash-distribution-suite-banner');

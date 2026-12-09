@@ -782,7 +782,7 @@ function renderLanding() {
           </div>
           <div class="flex flex-col items-end gap-1">
             <span class="text-3xl opacity-80 group-hover:scale-125 transition-transform duration-300">${b.emoji}</span>
-            ${isDist ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 uppercase tracking-wider">Enterprise Suite</span>' : ''}
+            ${isDist ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 uppercase tracking-wider">Enterprise Suite</span>' : '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-red-500/15 text-red-700 dark:text-amber-300 border border-red-500/30">🎄 Festive Ready</span>'}
           </div>
         </div>
         <h3 class="relative mt-5 text-lg font-extrabold text-white flex items-center gap-2">
