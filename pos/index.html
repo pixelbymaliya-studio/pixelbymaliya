@@ -102,7 +102,7 @@
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/custom.css?v=xmas29">
+  <link rel="stylesheet" href="css/custom.css?v=xmas30">
 
 </head>
 <body class="text-slate-900 dark:text-slate-100 antialiased h-screen overflow-hidden transition-colors duration-300">
@@ -130,10 +130,8 @@
 
   <!-- ================= BUSINESS CHOOSER (LANDING) ================= -->
   <div id="landing-screen" class="fixed inset-0 z-[100] overflow-y-auto landing-bg transition-colors duration-300">
-    <!-- Festive Twinkling String Lights Across Top -->
-    <div class="sticky top-0 z-20 w-full backdrop-blur-md bg-white/40 dark:bg-slate-950/60 border-b border-red-200/50 dark:border-white/5">
-      <div class="pos-xmas-lights max-w-6xl mx-auto" data-pos-lights></div>
-    </div>
+    <!-- Luxury Champagne-Gold Satin Top Hairline -->
+    <div class="sticky top-0 z-20 w-full pos-luxury-top-ribbon"></div>
 
     <div class="min-h-full flex flex-col items-center justify-start px-4 sm:px-6 py-6 sm:py-8">
       
@@ -154,13 +152,12 @@
 
       <div class="text-center max-w-3xl w-full" style="animation: fadeUp 0.6s both">
         <div class="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-2xl sm:rounded-full bg-white/80 dark:bg-white/5 border border-slate-300 dark:border-white/10 mb-5 shadow-sm">
-          <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary to-fuchsia-500 flex items-center justify-center text-white text-sm shadow-md relative">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary to-fuchsia-500 flex items-center justify-center text-white text-sm shadow-md">
             <i class="fa-solid fa-store"></i>
-            <span class="absolute -top-2 -right-2 text-xs pointer-events-none" aria-hidden="true">🎅</span>
           </span>
           <span class="text-xs font-bold tracking-wide text-slate-700 dark:text-slate-300">PIXEL BY MALIYA POS</span>
           <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">DEMO</span>
-          <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-red-600 text-white shadow-sm font-extrabold">🎄✨ Merry Christmas &amp; Happy 2027</span>
+          <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-700 to-emerald-700 text-white shadow-sm font-extrabold">✨ Christmas &amp; 2027 Edition</span>
         </div>
         <h1 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white leading-tight">
           One system. <span class="grad-text">Every business.</span>
@@ -204,7 +201,7 @@
                 Merry Christmas &amp; Happy New Year 2027! 🎄🎆
               </h2>
               <p class="text-xs sm:text-sm xmas-subtext leading-relaxed">
-                <strong class="xmas-gold-text">සුබ නත්තලක් සහ සුබ නව වසරක් වේවා!</strong> Pick any business below to enter our <strong class="xmas-gold-text">Festive POS Terminal</strong> — complete with live snowfall, twinkling lights &amp; printed holiday receipts! 🎁
+                <strong class="xmas-gold-text">සුබ නත්තලක් සහ සුබ නව වසරක් වේවා!</strong> Pick any business below to enter our <strong class="xmas-gold-text">Festive POS Terminal</strong> — complete with live snowfall, gold festive styling &amp; printed holiday receipts! 🎁
               </p>
             </div>
           </div>
@@ -325,9 +322,8 @@
       <!-- Top Branding Header -->
       <div class="p-5 border-b border-white/5 space-y-2.5">
         <div class="flex items-center space-x-3">
-          <div id="sidebar-logo" class="w-10 h-10 rounded-2xl btn-primary flex items-center justify-center text-white font-black text-lg shadow-lg relative">
+          <div id="sidebar-logo" class="w-10 h-10 rounded-2xl btn-primary flex items-center justify-center text-white font-black text-lg shadow-lg">
             <i id="sidebar-logo-icon" class="fa-solid fa-store"></i>
-            <span class="absolute -top-2 -right-2 text-sm pointer-events-none" aria-hidden="true">🎅</span>
           </div>
           <div class="min-w-0">
             <h2 id="sidebar-store-name" class="text-sm font-extrabold text-white leading-tight truncate">Pixel By Maliya POS</h2>
@@ -362,8 +358,8 @@
 
       <!-- Top Header Bar -->
       <header class="glass-nav sticky top-0 z-20 border-b border-white/5 shadow-md">
-        <!-- Twinkling Fairy Lights Garland -->
-        <div class="pos-xmas-lights border-b border-black/5 dark:border-white/5" data-pos-lights></div>
+        <!-- Luxury Champagne-Gold Satin Hairline -->
+        <div class="pos-luxury-top-ribbon"></div>
         <div class="px-4 md:px-8 py-2.5 flex items-center justify-between">
           <div class="flex items-center space-x-2 md:space-x-4 min-w-0">
             <button onclick="toggleSidebar()" class="md:hidden text-slate-800 dark:text-white p-2">
@@ -455,9 +451,8 @@
                   <p class="text-[11px] xmas-subtext font-semibold">Today · Festive Season</p>
                   <p class="text-sm font-bold text-white-force" id="dash-today-date">—</p>
                 </div>
-                <div class="w-14 h-14 rounded-2xl btn-primary flex items-center justify-center text-2xl shadow-lg relative border border-white/25">
+                <div class="w-14 h-14 rounded-2xl btn-primary flex items-center justify-center text-2xl shadow-lg border border-white/25">
                   <i class="fa-solid fa-store" id="dash-hero-icon"></i>
-                  <span class="absolute -top-2 -right-2 text-base" aria-hidden="true">🎅</span>
                 </div>
               </div>
             </div>
@@ -1968,9 +1963,9 @@
   <script src="js/distribution.js?v=xmas26"></script>
   <script src="js/customer360.js?v=xmas26"></script>
   <script src="js/pages.js?v=xmas26"></script>
-  <script src="js/app.js?v=xmas29"></script>
-  <script src="../js/premium-snow.js?v=xmas29"></script>
-  <script src="js/pos-christmas.js?v=xmas29"></script>
+  <script src="js/app.js?v=xmas30"></script>
+  <script src="../js/premium-snow.js?v=xmas30"></script>
+  <script src="js/pos-christmas.js?v=xmas30"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       if (typeof window.pixelTrackEvent === 'function') {

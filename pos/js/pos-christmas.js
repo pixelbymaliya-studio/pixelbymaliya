@@ -1,6 +1,6 @@
 // =====================================================================
-// PIXEL BY MALIYA POS — CHRISTMAS 2026 FESTIVE ENGINE
-// Luxury HiDPI Snowfall + Hanging Twinkling Lights + Greeting Toasts
+// PIXEL BY MALIYA POS — CHRISTMAS 2026 & NEW YEAR 2027 FESTIVE ENGINE
+// Luxury HiDPI Snowfall + Season's Greeting Toasts
 // =====================================================================
 (function () {
   'use strict';
@@ -50,29 +50,12 @@
   window.showPosChristmasGreeting = function (storeName) {
     const label = storeName || 'Pixel POS';
     if (typeof toast === 'function') {
-      toast(`🎄🎆 Merry Christmas & Happy New Year 2027! සුබ නව වසරක් වේවා! Welcome to ${label} 🎅`, 'success');
+      toast(`🎄🎆 Merry Christmas & Happy New Year 2027! සුබ නව වසරක් වේවා! Welcome to ${label} ✨`, 'success');
     }
   };
 
-  function initFairyLights() {
-    const colors = ['red', 'gold', 'emerald', 'sky'];
-    document.querySelectorAll('[data-pos-lights]').forEach(host => {
-      if (host.dataset.rendered) return;
-      host.dataset.rendered = '1';
-      const count = 24;
-      let html = '';
-      for (let i = 0; i < count; i++) {
-        const c = colors[i % colors.length];
-        const delay = (i * 0.16).toFixed(2);
-        html += `<span class="pos-bulb pos-bulb-${c}" style="animation-delay:${delay}s"></span>`;
-      }
-      host.innerHTML = html;
-    });
-  }
-
   function boot() {
     initPosSnow();
-    initFairyLights();
   }
 
   if (document.readyState === 'loading') {

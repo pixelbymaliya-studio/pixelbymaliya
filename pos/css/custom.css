@@ -378,82 +378,37 @@ body.pos-snow-paused #pos-snow-layer {
   }
 }
 
-/* Realistic Glowing Hanging Christmas Fairy Lights Garland */
-.pos-xmas-lights {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+/* Luxury Champagne-Gold Satin Top Hairline Accent */
+.pos-luxury-top-ribbon {
   width: 100%;
-  height: 28px;
-  padding: 0 12px;
-  position: relative;
-  overflow: hidden;
+  height: 2px;
   pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 185, 129, 0.45) 18%,
+    rgba(251, 191, 36, 0.92) 50%,
+    rgba(225, 29, 72, 0.45) 82%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: posLuxuryShimmer 7s ease-in-out infinite alternate;
 }
 
-.pos-xmas-lights::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 5px;
-  background: linear-gradient(90deg, #022c22, #065f46, #047857, #065f46, #022c22);
-  box-shadow: 0 2px 8px rgba(6, 78, 59, 0.55);
+@keyframes posLuxuryShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
 }
 
-.pos-bulb {
-  width: 12px;
-  height: 17px;
-  border-radius: 45% 45% 55% 55%;
-  display: inline-block;
-  position: relative;
-  margin-top: 4px;
-  animation: posBulbTwinkle 1.6s ease-in-out infinite alternate;
-}
-
-.pos-bulb::before {
-  content: '';
-  position: absolute;
-  top: -3px;
-  left: 3px;
-  width: 6px;
-  height: 4px;
-  background: #0f172a;
-  border-radius: 2px 2px 0 0;
-}
-
-.pos-bulb-red {
-  background: radial-gradient(circle at 35% 35%, #fecaca, #ef4444 65%, #991b1b);
-  box-shadow: 0 4px 14px 3px rgba(239, 68, 68, 0.9);
-}
-.pos-bulb-gold {
-  background: radial-gradient(circle at 35% 35%, #fef9c3, #f59e0b 65%, #b45309);
-  box-shadow: 0 4px 14px 3px rgba(245, 158, 11, 0.9);
-}
-.pos-bulb-emerald {
-  background: radial-gradient(circle at 35% 35%, #a7f3d0, #10b981 65%, #065f46);
-  box-shadow: 0 4px 14px 3px rgba(16, 185, 129, 0.9);
-}
-.pos-bulb-sky {
-  background: radial-gradient(circle at 35% 35%, #e0f2fe, #0ea5e9 65%, #0369a1);
-  box-shadow: 0 4px 14px 3px rgba(14, 165, 233, 0.9);
-}
-
-@keyframes posBulbTwinkle {
-  0% { opacity: 0.62; transform: scale(0.92) rotate(-3deg); }
-  100% { opacity: 1; transform: scale(1.14) rotate(3deg); }
-}
-
-/* Showstopping Crimson + Holly Forest Festive Banners (Always Vibrant White Text!) */
+/* Velvet Burgundy + Forest Emerald Festive Banners (Executive Luxury Contrast) */
 .pos-xmas-festive-banner,
 .pos-xmas-hero-banner {
   background:
-    radial-gradient(480px 220px at 0% 0%, rgba(251, 191, 36, 0.28), transparent 65%),
-    radial-gradient(500px 220px at 100% 100%, rgba(16, 185, 129, 0.36), transparent 65%),
-    linear-gradient(125deg, #7f1d1d 0%, #b91c1c 42%, #065f46 100%) !important;
-  border: 1.5px solid rgba(251, 191, 36, 0.5) !important;
-  box-shadow: 0 20px 42px -14px rgba(127, 29, 29, 0.52), 0 8px 22px -10px rgba(6, 78, 59, 0.42) !important;
+    radial-gradient(420px 200px at 0% 0%, rgba(251, 191, 36, 0.18), transparent 65%),
+    radial-gradient(460px 220px at 100% 100%, rgba(16, 185, 129, 0.28), transparent 65%),
+    linear-gradient(135deg, #1e1b2e 0%, #6b1d2f 48%, #064e3b 100%) !important;
+  border: 1px solid rgba(253, 230, 138, 0.34) !important;
+  box-shadow: 0 22px 46px -16px rgba(15, 23, 42, 0.45), 0 8px 20px -10px rgba(6, 78, 59, 0.32) !important;
   color: #ffffff !important;
 }
 
@@ -468,7 +423,7 @@ body.pos-snow-paused #pos-snow-layer {
 .pos-xmas-festive-banner .text-slate-400,
 .pos-xmas-festive-banner .text-slate-300,
 .pos-xmas-festive-banner .xmas-subtext {
-  color: rgba(255, 255, 255, 0.9) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
 }
 
 .pos-xmas-festive-banner #dash-hero-eyebrow,
@@ -492,8 +447,8 @@ body.pos-snow-paused #pos-snow-layer {
 }
 
 .pos-xmas-sidebar-trim {
-  border-top: 4px solid transparent;
-  border-image: linear-gradient(90deg, #dc2626, #fbbf24, #10b981, #dc2626) 1;
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, rgba(225, 29, 72, 0.65), rgba(251, 191, 36, 0.9), rgba(16, 185, 129, 0.7)) 1;
 }
 
 .pos-xmas-receipt-box {

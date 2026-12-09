@@ -773,12 +773,12 @@ body:has(.fixed.inset-0[id$="-modal"]:not(.hidden)) #pixel-cookie-consent {
   content: '';
   position: absolute;
   top: 0;
-  left: 18px;
-  right: 18px;
-  height: 3px;
+  left: 24px;
+  right: 24px;
+  height: 1.5px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #DC2626 0%, #F59E0B 25%, #059669 50%, #F59E0B 75%, #DC2626 100%);
-  opacity: 0.9;
+  background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.38) 20%, rgba(245, 158, 11, 0.85) 50%, rgba(185, 28, 28, 0.38) 80%, transparent 100%);
+  opacity: 0.85;
   pointer-events: none;
 }
 
