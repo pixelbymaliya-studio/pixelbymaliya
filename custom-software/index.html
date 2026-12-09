@@ -140,7 +140,7 @@
 <body class="bg-white text-slate-800 antialiased font-sans selection:bg-indigo-500 selection:text-white">
 
   <!-- ================= TOP NAVBAR ================= -->
-  <nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50 transition-all duration-300 hero-nav-light rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between shadow-sm bg-white/95 backdrop-blur-md border border-slate-200">
+  <nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50 transition-all duration-300 hero-nav-light xmas-garland-navbar rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between shadow-sm bg-white/95 backdrop-blur-md border border-slate-200">
     <a href="../" class="flex items-center gap-2.5 sm:gap-3 group flex-shrink-0" aria-label="Pixel by Maliya Homepage">
       <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-slate-200 shadow-sm group-hover:scale-105 transition-transform bg-white flex items-center justify-center p-0.5">
         <picture>
@@ -248,9 +248,15 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700 mb-4 shadow-xs">
-            <i class="fas fa-laptop-code"></i>
-            <span>CUSTOM SOFTWARE &amp; ENTERPRISE SYSTEMS · SRI LANKA</span>
+          <div class="inline-flex flex-wrap items-center gap-2 mb-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700 shadow-xs">
+              <i class="fas fa-laptop-code"></i>
+              <span>CUSTOM SOFTWARE &amp; ENTERPRISE SYSTEMS · SRI LANKA</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-700 shadow-xs">
+              <span>🎄</span>
+              <span>Merry Christmas 2026</span>
+            </div>
           </div>
           
           <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-5">
@@ -778,7 +784,7 @@
       </div>
 
       <div class="pt-8 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>&copy; 2026 Pixel by Maliya. All rights reserved.</div>
+        <div>&copy; 2026 Pixel by Maliya. All rights reserved. <span class="text-emerald-400 font-semibold">🎄 Merry Christmas &amp; Happy 2027!</span></div>
         <div class="flex items-center gap-4">
           <a href="../" class="hover:text-slate-400">Home</a>
           <a href="../web-design/" class="hover:text-slate-400">Web Design</a>
@@ -789,5 +795,6 @@
     </div>
   </footer>
 
+  <script defer src="../js/christmas-theme.js"></script>
 </body>
 </html>

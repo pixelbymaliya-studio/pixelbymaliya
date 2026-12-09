@@ -833,17 +833,18 @@
 
   <!-- ================= TOP NAVBAR ================= -->
   <!-- ================= TOP NAVBAR (LUXURY FROSTED LIGHT GLASS) ================= -->
-  <nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50 transition-all duration-300 hero-nav-light rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between shadow-sm">
+  <nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50 transition-all duration-300 hero-nav-light xmas-garland-navbar rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between shadow-sm">
     <a href="#hero" class="flex items-center gap-2.5 sm:gap-3 group flex-shrink-0">
-      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-slate-200/90 shadow-sm group-hover:scale-105 transition-transform bg-white flex items-center justify-center p-0.5">
+      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-slate-200/90 shadow-sm group-hover:scale-105 transition-transform bg-white flex items-center justify-center p-0.5 relative">
         <picture>
           <source srcset="logo.webp" type="image/webp" />
           <img src="logo.png" alt="Pixel by Maliya Logo" width="44" height="44" fetchpriority="high" class="w-full h-full object-contain" />
         </picture>
       </div>
       <div>
-        <div class="font-display font-extrabold text-sm sm:text-base leading-tight text-slate-900">
-          Pixel by <span class="hero-gradient-violet">Maliya</span>
+        <div class="font-display font-extrabold text-sm sm:text-base leading-tight text-slate-900 flex items-center gap-1.5">
+          <span>Pixel by <span class="hero-gradient-violet">Maliya</span></span>
+          <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-[9px] font-extrabold uppercase tracking-wide" title="Merry Christmas 2026!">🎄 XMAS</span>
         </div>
         <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500 tracking-wide">Creative Studio &amp; Custom Software</p>
       </div>
@@ -963,7 +964,23 @@
         
         <!-- Left Column: Studio Headline, Narrative & Primary Actions -->
         <div class="lg:col-span-6 text-center lg:text-left">
-          
+
+          <!-- Festive Welcome & Merry Christmas 2026 Ribbon -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3">
+            <div class="xmas-welcome-strip">
+              <span class="xmas-badge"><span>🎄</span> Merry Christmas 2026</span>
+              <span class="xmas-welcome-text">Welcome! ✨</span>
+              <button type="button" onclick="window.openXmasWelcome && window.openXmasWelcome()" class="xmas-cta-pill cursor-pointer whitespace-nowrap" title="Open Merry Christmas Greeting Card">
+                <i class="fas fa-gift text-[9px]"></i>
+                <span>Greeting</span>
+              </button>
+              <button type="button" onclick="window.toggleXmasSnow && window.toggleXmasSnow()" data-xmas-snow-btn aria-pressed="true" class="px-2 py-0.5 rounded-full bg-white/95 hover:bg-white border border-slate-200 text-slate-700 text-[10px] font-bold inline-flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap" title="Toggle Snowflakes">
+                <i class="fas fa-snowflake text-sky-500 text-[9px]"></i>
+                <span class="snow-btn-label">Snow On</span>
+              </button>
+            </div>
+          </div>
+
           <!-- Live Studio Status Beacon -->
           <div class="inline-flex items-center gap-2 mb-4">
             <div class="studio-pill-light">
@@ -1117,7 +1134,7 @@
                     </div>
                     <div class="code-line">
                       <span class="line-no">2</span>
-                      <span><span class="token-comment">// Initialize Pixel by Maliya Creative Software Engine</span></span>
+                      <span><span class="token-comment">// Welcome! Merry Christmas 2026 from Pixel by Maliya 🎄</span></span>
                     </div>
                     <div class="code-line">
                       <span class="line-no">3</span>
@@ -1125,11 +1142,11 @@
                     </div>
                     <div class="code-line">
                       <span class="line-no">4</span>
-                      <span>&nbsp;&nbsp;<span class="token-prop">performance</span>: <span class="token-str">'0.8s LCP'</span>,</span>
+                      <span>&nbsp;&nbsp;<span class="token-prop">seasonGreeting</span>: <span class="token-str">'Merry Christmas 2026 ✨'</span>,</span>
                     </div>
                     <div class="code-line">
                       <span class="line-no">5</span>
-                      <span>&nbsp;&nbsp;<span class="token-prop">seoOptimization</span>: <span class="token-kw">true</span>,</span>
+                      <span>&nbsp;&nbsp;<span class="token-prop">performance</span>: <span class="token-str">'0.8s LCP · 100% SEO'</span>,</span>
                     </div>
                     <div class="code-line">
                       <span class="line-no">6</span>
@@ -1137,7 +1154,7 @@
                     </div>
                     <div class="code-line">
                       <span class="line-no">7</span>
-                      <span>&nbsp;&nbsp;<span class="token-prop">status</span>: <span class="token-str">'production-ready'</span></span>
+                      <span>&nbsp;&nbsp;<span class="token-prop">holidayStatus</span>: <span class="token-str">'festive-ready'</span></span>
                     </div>
                     <div class="code-line">
                       <span class="line-no">8</span>
@@ -1177,9 +1194,9 @@
                   </div>
 
                   <div class="web-mock-hero bg-slate-50 rounded-xl p-4 border border-slate-100">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold mb-2">E-Commerce Architecture</span>
-                    <p class="font-display font-extrabold text-sm sm:text-base text-slate-900 mb-1">Ultra-Fast Corporate Portals</p>
-                    <p class="text-xs text-slate-600 max-w-sm mx-auto">Engineered with modern frameworks, sub-second LCP, and top SEO ranking.</p>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-bold mb-2">🎄 Christmas 2026 Storefront Edition</span>
+                    <p class="font-display font-extrabold text-sm sm:text-base text-slate-900 mb-1">Festive Portals &amp; Holiday E-Commerce</p>
+                    <p class="text-xs text-slate-600 max-w-sm mx-auto">Engineered for year-end sales spikes with sub-second LCP and top Sri Lankan SEO.</p>
                   </div>
 
                   <div class="web-mock-metrics">
@@ -1213,18 +1230,18 @@
 
                   <!-- Product Catalog Grid -->
                   <div class="pos-catalog-grid">
-                    <button class="pos-product-item" data-price="240" title="Click to add to simulated ticket">
-                      <div class="text-[10px] font-bold text-slate-800">Samba Rice 1kg</div>
-                      <div class="text-[11px] font-extrabold text-emerald-700">LKR 240.00</div>
+                    <button class="pos-product-item" data-price="1850" title="Click to add to simulated ticket">
+                      <div class="text-[10px] font-bold text-slate-800">🎄 Rich Cake 500g</div>
+                      <div class="text-[11px] font-extrabold text-emerald-700">LKR 1,850.00</div>
                       <div class="text-[9px] text-slate-400 mt-0.5">+ Tap to Add</div>
                     </button>
-                    <button class="pos-product-item" data-price="180" title="Click to add to simulated ticket">
-                      <div class="text-[10px] font-bold text-slate-800">Munchee Cracker</div>
-                      <div class="text-[11px] font-extrabold text-emerald-700">LKR 180.00</div>
+                    <button class="pos-product-item" data-price="1250" title="Click to add to simulated ticket">
+                      <div class="text-[10px] font-bold text-slate-800">Butter Cookies Tin</div>
+                      <div class="text-[11px] font-extrabold text-emerald-700">LKR 1,250.00</div>
                       <div class="text-[9px] text-slate-400 mt-0.5">+ Tap to Add</div>
                     </button>
                     <button class="pos-product-item" data-price="950" title="Click to add to simulated ticket">
-                      <div class="text-[10px] font-bold text-slate-800">Anchor Milk 400g</div>
+                      <div class="text-[10px] font-bold text-slate-800">Ceylon Tea Hamper</div>
                       <div class="text-[11px] font-extrabold text-emerald-700">LKR 950.00</div>
                       <div class="text-[9px] text-slate-400 mt-0.5">+ Tap to Add</div>
                     </button>
@@ -1233,8 +1250,8 @@
                   <!-- Live Ticket Summary -->
                   <div class="pos-cart-panel">
                     <div>
-                      <div class="text-[10px] text-slate-500 font-semibold" id="pos-mock-count">3 items in ticket</div>
-                      <div class="font-display font-extrabold text-base text-slate-900" id="pos-mock-total">LKR 1,370.00</div>
+                      <div class="text-[10px] text-slate-500 font-semibold" id="pos-mock-count">3 items in festive ticket</div>
+                      <div class="font-display font-extrabold text-base text-slate-900" id="pos-mock-total">LKR 4,050.00</div>
                       <div class="text-[9px] text-emerald-600 font-medium">Thermal 80mm Receipt Ready</div>
                     </div>
                     <a href="pos/" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow-sm">
@@ -1255,20 +1272,20 @@
 
                   <div class="brand-vector-canvas">
                     <div class="text-center">
-                      <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white flex items-center justify-center font-display font-extrabold text-xl mx-auto mb-2 shadow-md">
-                        M
+                      <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-red-600 via-amber-500 to-emerald-600 text-white flex items-center justify-center font-display font-extrabold text-xl mx-auto mb-2 shadow-md">
+                        🎄
                       </div>
-                      <div class="font-display font-bold text-xs text-slate-900">Pixel by Maliya Logo Spec</div>
-                      <div class="text-[10px] text-slate-500">Vector Precision Curves · 300 DPI CMYK Export</div>
+                      <div class="font-display font-bold text-xs text-slate-900">Christmas 2026 Campaign Kit</div>
+                      <div class="text-[10px] text-slate-500">Festive Branding · 300 DPI CMYK Print</div>
                     </div>
                   </div>
 
                   <div class="flex items-center justify-between pt-1">
                     <div class="brand-swatch-row">
                       <div class="swatch-item bg-slate-900" title="#0F172A — Obsidian"></div>
-                      <div class="swatch-item bg-indigo-600" title="#4F46E5 — Electric Indigo"></div>
-                      <div class="swatch-item bg-emerald-500" title="#10B981 — Emerald Mint"></div>
-                      <div class="swatch-item bg-cyan-400" title="#22D3EE — Neon Cyan"></div>
+                      <div class="swatch-item bg-red-600" title="#DC2626 — Festive Crimson"></div>
+                      <div class="swatch-item bg-emerald-600" title="#059669 — Holly Emerald"></div>
+                      <div class="swatch-item bg-amber-500" title="#F59E0B — Champagne Gold"></div>
                     </div>
                     <div class="text-right">
                       <span class="text-[10px] font-bold text-slate-800 block">DTF Apparel Merch</span>
@@ -1785,33 +1802,33 @@
                     </div>
 
                     <!-- Phone Promo Banner -->
-                    <div class="p-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white mb-3 shadow-sm">
-                      <span class="text-[9px] font-bold uppercase tracking-wider text-indigo-200">New Season Sale</span>
-                      <div class="text-xs font-extrabold mt-0.5">Special 25% Off Today</div>
-                      <span class="inline-block mt-2 px-2 py-0.5 rounded-md bg-white/20 text-[9px] font-bold">Use Code: PIXEL25</span>
+                    <div class="p-3 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 text-white mb-3 shadow-sm">
+                      <span class="text-[9px] font-bold uppercase tracking-wider text-amber-200">🎄 Merry Christmas 2026 Sale</span>
+                      <div class="text-xs font-extrabold mt-0.5">Festive 25% Off Today</div>
+                      <span class="inline-block mt-2 px-2 py-0.5 rounded-md bg-white/20 text-[9px] font-bold">Use Code: XMAS2026</span>
                     </div>
 
                     <!-- Sample Products / Modules -->
                     <div class="space-y-2 text-xs" id="phone-items-container">
                       <div class="p-2 rounded-xl bg-white border border-slate-200/80 flex items-center justify-between shadow-xs">
                         <div class="flex items-center gap-2.5">
-                          <div class="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-indigo-600">
-                            <i class="fas fa-bag-shopping"></i>
+                          <div class="w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center text-red-600">
+                            <i class="fas fa-gifts"></i>
                           </div>
                           <div>
-                            <div class="font-bold text-slate-900 text-[11px]" id="phone-item-1">Nike Air Max Sneaker</div>
-                            <div class="text-[9px] text-slate-600">In Stock · Free Delivery</div>
+                            <div class="font-bold text-slate-900 text-[11px]" id="phone-item-1">Christmas Gift Hamper Box</div>
+                            <div class="text-[9px] text-slate-600">Festive Edition · Free Delivery</div>
                           </div>
                         </div>
-                        <span class="font-bold text-slate-900 text-xs">Rs. 18,500</span>
+                        <span class="font-bold text-slate-900 text-xs">Rs. 8,500</span>
                       </div>
                       <div class="p-2 rounded-xl bg-white border border-slate-200/80 flex items-center justify-between shadow-xs">
                         <div class="flex items-center gap-2.5">
-                          <div class="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-rose-500">
+                          <div class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
                             <i class="fas fa-shirt"></i>
                           </div>
                           <div>
-                            <div class="font-bold text-slate-900 text-[11px]" id="phone-item-2">Oversized DTF Hoodie</div>
+                            <div class="font-bold text-slate-900 text-[11px]" id="phone-item-2">Holiday Edition DTF Hoodie</div>
                             <div class="text-[9px] text-slate-600">240 GSM Cotton</div>
                           </div>
                         </div>
@@ -1824,7 +1841,7 @@
                   <div class="pt-3 border-t border-slate-200 mt-3">
                     <div class="flex justify-between items-center mb-2">
                       <span class="text-[10px] text-slate-500">Order Subtotal</span>
-                      <span class="text-xs font-extrabold text-slate-900" id="phone-total">Rs. 22,700.00</span>
+                      <span class="text-xs font-extrabold text-slate-900" id="phone-total">Rs. 12,700.00</span>
                     </div>
                     <button class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-colors">
                       <i class="fas fa-lock text-[10px]"></i>
@@ -1890,18 +1907,18 @@
           <div class="lg:col-span-5 flex flex-col items-center">
             
             <!-- T-Shirt Canvas -->
-            <div id="tshirtCanvas" class="tshirt-preview-canvas w-72 sm:w-80 h-96 sm:h-[420px] rounded-3xl flex items-center justify-center relative p-6 shadow-xl transition-all duration-300" style="background-color: #0F172A;">
+            <div id="tshirtCanvas" class="tshirt-preview-canvas w-72 sm:w-80 h-96 sm:h-[420px] rounded-3xl flex items-center justify-center relative p-6 shadow-xl transition-all duration-300" style="background-color: #064E3B;">
               
               <!-- Graphic Print on Chest -->
               <div id="tshirtGraphicContainer" class="relative z-10 w-48 sm:w-52 h-52 sm:h-56 flex flex-col items-center justify-center text-center p-3 transition-all duration-300">
-                <div id="tshirtGraphicIcon" class="text-4xl sm:text-5xl text-indigo-400 mb-2">
-                  <i class="fas fa-dragon"></i>
+                <div id="tshirtGraphicIcon" class="text-4xl sm:text-5xl text-emerald-400 mb-2" style="color: #34D399;">
+                  <i class="fas fa-gifts"></i>
                 </div>
                 <div id="tshirtGraphicTitle" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight uppercase tracking-wider">
-                  Cyber Ronin
+                  Merry &amp; Bright 2026
                 </div>
-                <div id="tshirtGraphicSub" class="text-[10px] text-indigo-300 font-semibold tracking-widest uppercase mt-1">
-                  Tokyo Neo-Streetwear
+                <div id="tshirtGraphicSub" class="text-[10px] text-amber-200 font-semibold tracking-widest uppercase mt-1">
+                  Christmas Limited Edition
                 </div>
               </div>
 
@@ -1912,7 +1929,7 @@
 
               <!-- Selected Color Badge -->
               <div class="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-sm text-[10px] font-bold text-white border border-white/10" id="tshirtColorLabel">
-                Pitch Black
+                Holly Forest Green
               </div>
             </div>
 
@@ -1920,7 +1937,8 @@
             <div class="mt-5 flex items-center gap-4">
               <span class="text-xs font-bold text-slate-600">T-Shirt Color:</span>
               <div class="flex items-center gap-2">
-                <button onclick="setTshirtColor('#0F172A', 'Pitch Black')" class="tshirt-color-btn active-color" style="background-color: #0F172A;" title="Pitch Black"></button>
+                <button onclick="setTshirtColor('#064E3B', 'Holly Forest Green')" class="tshirt-color-btn active-color" style="background-color: #064E3B;" title="Holly Forest Green (Christmas)"></button>
+                <button onclick="setTshirtColor('#0F172A', 'Pitch Black')" class="tshirt-color-btn" style="background-color: #0F172A;" title="Pitch Black"></button>
                 <button onclick="setTshirtColor('#F8FAFC', 'Snow White')" class="tshirt-color-btn" style="background-color: #F8FAFC;" title="Snow White"></button>
                 <button onclick="setTshirtColor('#1E3A8A', 'Royal Navy')" class="tshirt-color-btn" style="background-color: #1E3A8A;" title="Royal Navy"></button>
                 <button onclick="setTshirtColor('#881337', 'Maroon Crimson')" class="tshirt-color-btn" style="background-color: #881337;" title="Maroon Crimson"></button>
@@ -1955,72 +1973,106 @@
 
             <!-- Design Cards Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="tshirtDesignGrid">
-              
-              <!-- Design 1 -->
-              <div onclick="selectTshirtDesign('Cyber Ronin', 'Tokyo Neo-Streetwear', 'fas fa-dragon', '#818CF8')" class="tshirt-design-card active-design-card p-3.5 rounded-2xl border border-brand-300 bg-white cursor-pointer hover:border-brand-500 hover:shadow-md transition-all flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
-                    <i class="fas fa-dragon"></i>
+
+              <!-- Christmas Design 1 -->
+              <div onclick="selectTshirtDesign('Merry & Bright 2026', 'Christmas Limited Edition', 'fas fa-gifts', '#34D399')" class="tshirt-design-card active-design-card p-3.5 rounded-2xl border border-emerald-400 bg-white cursor-pointer hover:border-emerald-600 hover:shadow-md transition-all flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-base flex-shrink-0">
+                    <i class="fas fa-gifts"></i>
                   </div>
-                  <div>
-                    <div class="font-display font-bold text-xs text-slate-900">Cyber Ronin</div>
-                    <div class="text-[10px] text-slate-500 font-semibold">Streetwear &amp; Oversized</div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-xs text-slate-900 truncate">Merry &amp; Bright 2026</div>
+                    <div class="text-[10px] text-red-600 font-semibold truncate">🎄 Christmas Limited</div>
                   </div>
                 </div>
-                <div class="text-right">
-                  <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">Custom Batch</span>
-                  <div class="text-[9px] text-slate-500 font-semibold mt-0.5">Available on Order</div>
+                <div class="text-right flex-shrink-0">
+                  <span class="inline-block whitespace-nowrap text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">Festive Drop</span>
+                  <div class="text-[9px] text-slate-500 font-semibold mt-0.5 whitespace-nowrap">Family &amp; Solo</div>
+                </div>
+              </div>
+
+              <!-- Christmas Design 2 -->
+              <div onclick="selectTshirtDesign('Holiday Crew 2026', 'Family & Team Festive Batch', 'fas fa-snowflake', '#38BDF8')" class="tshirt-design-card p-3.5 rounded-2xl border border-slate-200 bg-white cursor-pointer hover:border-brand-500 hover:shadow-md transition-all flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base flex-shrink-0">
+                    <i class="fas fa-snowflake"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-xs text-slate-900 truncate">Holiday Crew 2026</div>
+                    <div class="text-[10px] text-slate-500 font-semibold truncate">❄️ Family &amp; Office</div>
+                  </div>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <span class="inline-block whitespace-nowrap text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md border border-sky-200">Group Batch</span>
+                  <div class="text-[9px] text-slate-500 font-semibold mt-0.5 whitespace-nowrap">Custom Names</div>
+                </div>
+              </div>
+              
+              <!-- Design 1 -->
+              <div onclick="selectTshirtDesign('Cyber Ronin', 'Tokyo Neo-Streetwear', 'fas fa-dragon', '#818CF8')" class="tshirt-design-card p-3.5 rounded-2xl border border-slate-200 bg-white cursor-pointer hover:border-brand-500 hover:shadow-md transition-all flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base flex-shrink-0">
+                    <i class="fas fa-dragon"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-xs text-slate-900 truncate">Cyber Ronin</div>
+                    <div class="text-[10px] text-slate-500 font-semibold truncate">Streetwear &amp; Oversized</div>
+                  </div>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <span class="inline-block whitespace-nowrap text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">Custom Batch</span>
+                  <div class="text-[9px] text-slate-500 font-semibold mt-0.5 whitespace-nowrap">Available on Order</div>
                 </div>
               </div>
 
               <!-- Design 2 -->
-              <div onclick="selectTshirtDesign('Create Your Legacy', 'Modern Minimalist Typography', 'fas fa-quote-right', '#34D399')" class="tshirt-design-card p-3.5 rounded-2xl border border-slate-200 bg-white cursor-pointer hover:border-brand-500 hover:shadow-md transition-all flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+              <div onclick="selectTshirtDesign('Create Your Legacy', 'Modern Minimalist Typography', 'fas fa-quote-right', '#34D399')" class="tshirt-design-card p-3.5 rounded-2xl border border-slate-200 bg-white cursor-pointer hover:border-brand-500 hover:shadow-md transition-all flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base flex-shrink-0">
                     <i class="fas fa-quote-right"></i>
                   </div>
-                  <div>
-                    <div class="font-display font-bold text-xs text-slate-900">Create Your Legacy</div>
-                    <div class="text-[10px] text-slate-500 font-semibold">Minimal Typography</div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-xs text-slate-900 truncate">Create Your Legacy</div>
+                    <div class="text-[10px] text-slate-500 font-semibold truncate">Minimal Typography</div>
                   </div>
                 </div>
-                <div class="text-right">
-                  <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">Custom Batch</span>
-                  <div class="text-[9px] text-slate-500 font-semibold mt-0.5">Available on Order</div>
+                <div class="text-right flex-shrink-0">
+                  <span class="inline-block whitespace-nowrap text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">Custom Batch</span>
+                  <div class="text-[9px] text-slate-500 font-semibold mt-0.5 whitespace-nowrap">Available on Order</div>
                 </div>
               </div>
 
               <!-- Design 3 -->
-              <div onclick="selectTshirtDesign('Dark Manga Hunter', 'Japanese Anime Graphic Art', 'fas fa-khanda', '#F43F5E')" class="tshirt-design-card p-3.5 rounded-2xl border border-slate-200 bg-white cursor-pointer hover:border-brand-500 hover:shadow-md transition-all flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg">
+              <div onclick="selectTshirtDesign('Dark Manga Hunter', 'Japanese Anime Graphic Art', 'fas fa-khanda', '#F43F5E')" class="tshirt-design-card p-3.5 rounded-2xl border border-slate-200 bg-white cursor-pointer hover:border-brand-500 hover:shadow-md transition-all flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base flex-shrink-0">
                     <i class="fas fa-khanda"></i>
                   </div>
-                  <div>
-                    <div class="font-display font-bold text-xs text-slate-900">Dark Manga Hunter</div>
-                    <div class="text-[10px] text-slate-500 font-semibold">Anime &amp; Gaming</div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-xs text-slate-900 truncate">Dark Manga Hunter</div>
+                    <div class="text-[10px] text-slate-500 font-semibold truncate">Anime &amp; Gaming</div>
                   </div>
                 </div>
-                <div class="text-right">
-                  <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">Custom Batch</span>
-                  <div class="text-[9px] text-slate-500 font-semibold mt-0.5">Available on Order</div>
+                <div class="text-right flex-shrink-0">
+                  <span class="inline-block whitespace-nowrap text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">Custom Batch</span>
+                  <div class="text-[9px] text-slate-500 font-semibold mt-0.5 whitespace-nowrap">Available on Order</div>
                 </div>
               </div>
 
               <!-- Design 4: Custom Order -->
-              <div onclick="selectTshirtDesign('Custom Artwork / Logo', 'Print Your Own Image or Company Brand', 'fas fa-palette', '#A855F7')" class="tshirt-design-card p-3.5 rounded-2xl border border-purple-200 bg-purple-50/30 cursor-pointer hover:border-purple-500 hover:shadow-md transition-all flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg">
+              <div onclick="selectTshirtDesign('Custom Artwork / Logo', 'Print Your Own Image or Company Brand', 'fas fa-palette', '#A855F7')" class="tshirt-design-card p-3.5 rounded-2xl border border-purple-200 bg-purple-50/30 cursor-pointer hover:border-purple-500 hover:shadow-md transition-all flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-base flex-shrink-0">
                     <i class="fas fa-palette"></i>
                   </div>
-                  <div>
-                    <div class="font-display font-bold text-xs text-slate-900">Custom Own Artwork</div>
-                    <div class="text-[10px] text-purple-700 font-semibold">Your Logo / File</div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-xs text-slate-900 truncate">Custom Own Artwork</div>
+                    <div class="text-[10px] text-purple-700 font-semibold truncate">Your Logo / Festive Art</div>
                   </div>
                 </div>
-                <div class="text-right">
-                  <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">Custom Batch</span>
-                  <div class="text-[9px] text-slate-500 font-semibold mt-0.5">Inquire Now</div>
+                <div class="text-right flex-shrink-0">
+                  <span class="inline-block whitespace-nowrap text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">Custom Batch</span>
+                  <div class="text-[9px] text-slate-500 font-semibold mt-0.5 whitespace-nowrap">Inquire Now</div>
                 </div>
               </div>
 
@@ -2031,7 +2083,7 @@
               <div>
                 <div class="text-xs text-slate-500 font-semibold">Selected Item:</div>
                 <div class="font-display font-extrabold text-base text-slate-900" id="orderSummaryText">
-                  Cyber Ronin · Pitch Black · Size M
+                  Merry &amp; Bright 2026 · Holly Forest Green · Size M
                 </div>
                 <div class="text-xs font-bold text-amber-600 mt-0.5" id="orderPriceText">Status: Available Soon · Inquire for Pre-Orders & Custom Batches</div>
               </div>
@@ -2558,9 +2610,6 @@
             <i class="fas fa-arrow-right text-[10px]"></i>
           </a>
         </div>
-            <i class="fas fa-arrow-right text-[10px]"></i>
-          </a>
-        </div>
 
       </div>
 
@@ -2623,9 +2672,15 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-8">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-emerald-400 text-xs font-bold mb-3 border border-white/10">
-            <i class="fas fa-map-marker-alt"></i>
-            <span>SRI LANKAN DIGITAL &amp; SOFTWARE STUDIO</span>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-emerald-400 text-xs font-bold border border-white/10">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>SRI LANKAN DIGITAL &amp; SOFTWARE STUDIO</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/20 text-amber-200 text-xs font-bold border border-red-400/30">
+              <span>🎄</span>
+              <span>Merry Christmas 2026</span>
+            </div>
           </div>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3 tracking-tight">
             About Pixel by Maliya
@@ -2961,15 +3016,15 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       
       <div class="text-center mb-14 reveal">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 mb-3 shadow-sm">
-          <i class="fas fa-paper-plane text-brand-600"></i>
-          <span>LET'S CONNECT</span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-700 mb-3 shadow-sm">
+          <span>🎄</span>
+          <span>SEASON'S GREETINGS · LET'S CONNECT</span>
         </div>
         <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-          Ready to Start Your Project?
+          Ready to Start Your Festive Project?
         </h2>
         <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto font-medium">
-          Whether you need a full brand package, an ultra-fast website, or a custom Cloud POS installation, let's make it happen.
+          Wishing you a Merry Christmas 2026! Whether you need a new website, brand package, or Cloud POS installation for the festive rush, let's make it happen.
         </p>
       </div>
 
@@ -3073,7 +3128,7 @@
           </picture>
         </a>
         <span class="font-display font-bold text-slate-900">&copy; 2026 Pixel by Maliya.</span>
-        <span>All rights reserved.</span>
+        <span>All rights reserved. <span class="text-emerald-700 font-semibold">🎄 Merry Christmas &amp; Happy 2027!</span></span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 font-semibold text-slate-600">
         <a href="#hero" class="hover:text-slate-900">Home</a>
@@ -3109,10 +3164,66 @@
   </div>
 
 
+  <!-- ================= FESTIVE WELCOME & MERRY CHRISTMAS 2026 MODAL ================= -->
+  <div id="xmas-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="xmas-modal-title" class="fixed inset-0 z-[150] hidden items-center justify-center p-4" onclick="window.closeXmasWelcome && window.closeXmasWelcome(event)">
+    <div class="xmas-modal-card max-w-md w-full">
+      <div class="xmas-modal-ribbon px-6 pt-7 pb-6 text-center text-white">
+        <button type="button" data-close-xmas="1" onclick="window.closeXmasWelcome && window.closeXmasWelcome()" aria-label="Close Christmas Welcome" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer">
+          <i class="fas fa-times text-xs"></i>
+        </button>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-amber-200 text-[11px] font-extrabold uppercase tracking-wider mb-3">
+          <span>❄️</span>
+          <span>Season's Greetings · Sri Lanka</span>
+        </div>
+        <div class="text-4xl mb-2" aria-hidden="true">🎄✨🎁</div>
+        <h2 id="xmas-modal-title" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Welcome to Pixel by Maliya!
+        </h2>
+        <p class="text-amber-200 font-display font-bold text-sm sm:text-base mt-1">
+          Wishing You a Merry Christmas 2026!
+        </p>
+      </div>
+
+      <div class="p-6 text-center space-y-4">
+        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
+          Ayubowan! May this festive season bring joy, prosperity, and fresh digital growth to your business. Explore our Websites, Smart POS Systems, Custom Software &amp; Festive DTF T-Shirts!
+        </p>
+
+        <div class="grid grid-cols-2 gap-2.5 text-left">
+          <a href="#pos-showcase" data-close-xmas="1" onclick="window.closeXmasWelcome && window.closeXmasWelcome()" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200/80 hover:border-emerald-400 transition-all">
+            <div class="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+              <i class="fas fa-cash-register"></i> Universal POS
+            </div>
+            <div class="text-[10px] text-emerald-700 mt-0.5">Cloud &amp; Offline Systems</div>
+          </a>
+          <a href="#tshirt-showcase" data-close-xmas="1" onclick="window.closeXmasWelcome && window.closeXmasWelcome()" class="p-3 rounded-xl bg-red-50 border border-red-200/80 hover:border-red-400 transition-all">
+            <div class="text-xs font-bold text-red-800 flex items-center gap-1.5">
+              <i class="fas fa-shirt"></i> Festive Apparel
+            </div>
+            <div class="text-[10px] text-red-700 mt-0.5">Christmas DTF Batches</div>
+          </a>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button type="button" data-close-xmas="1" onclick="window.closeXmasWelcome && window.closeXmasWelcome()" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-emerald-700 hover:brightness-110 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
+            <span>Enter Studio</span>
+            <i class="fas fa-arrow-right text-amber-200 text-xs"></i>
+          </button>
+          <a href="https://wa.me/94716125715?text=Merry%20Christmas%20Pixel%20Team!%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" data-close-xmas="1" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 border border-slate-200 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+            <i class="fab fa-whatsapp text-emerald-600 text-sm"></i>
+            <span>Say Hi</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- App Scripts (Deferred) -->
   <script defer src="db.js"></script>
   <script defer src="app.js"></script>
   <!-- Light Cinematic Hero Animation & Interactive Engine -->
   <script defer src="js/cinematic-hero-light.js"></script>
+  <!-- Christmas 2026 Festive Welcome & Snow Engine -->
+  <script defer src="js/christmas-theme.js"></script>
 </body>
 </html>

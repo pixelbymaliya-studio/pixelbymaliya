@@ -190,7 +190,7 @@
     const posItemsCountEl = document.getElementById('pos-mock-count');
 
     if (posProducts.length > 0 && posTotalEl) {
-      let currentTotal = 1370;
+      let currentTotal = 4050;
       let currentCount = 3;
 
       posProducts.forEach(function (item) {

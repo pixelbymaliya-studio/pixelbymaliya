@@ -5,7 +5,11 @@ module.exports = {
     "./project.html",
     "./app.js",
     "./app.min.js",
-    "./analytics.js"
+    "./analytics.js",
+    "./js/**/*.js",
+    "./web-design/**/*.html",
+    "./pos-systems/**/*.html",
+    "./custom-software/**/*.html"
   ],
   theme: {
     extend: {

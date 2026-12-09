@@ -695,4 +695,258 @@ body:has(.fixed.inset-0[id$="-modal"]:not(.hidden)) #pixel-cookie-consent {
   visibility: hidden !important;
 }
 
+/* ==================== PORTFOLIO FILTER & SHARED SUBPAGE STYLES ==================== */
+#featuredPortfolioGrid .portfolio-card.hidden,
+.portfolio-card.hidden {
+  display: none !important;
+}
+
+#portfolio-graceful-fallback.hidden {
+  display: none !important;
+}
+
+.hero-nav-light {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02) !important;
+}
+
+.hero-gradient-violet {
+  color: #4F46E5;
+  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 50%, #818CF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.hero-gradient-emerald {
+  color: #059669;
+  background: linear-gradient(135deg, #059669 0%, #10B981 50%, #34D399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.btn-light-portfolio {
+  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border: 1px solid rgba(79, 70, 229, 0.3);
+  box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.35), 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-light-portfolio:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #4338CA 0%, #4F46E5 100%);
+  box-shadow: 0 14px 30px -5px rgba(79, 70, 229, 0.45), 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.btn-light-pos {
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.35), 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-light-pos:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #047857 0%, #059669 100%);
+  box-shadow: 0 14px 30px -5px rgba(16, 185, 129, 0.45), 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ==================== CHRISTMAS 2026 FESTIVE & WELCOME EXPERIENCE ==================== */
+.xmas-garland-navbar {
+  position: relative;
+}
+
+.xmas-garland-navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #DC2626 0%, #F59E0B 25%, #059669 50%, #F59E0B 75%, #DC2626 100%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.xmas-welcome-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(254, 242, 242, 0.96) 0%, rgba(255, 251, 235, 0.96) 52%, rgba(236, 253, 245, 0.96) 100%);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+  box-shadow: 0 8px 24px -8px rgba(185, 28, 28, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+@media (min-width: 1024px) {
+  .xmas-welcome-strip {
+    justify-content: flex-start;
+    border-radius: 9999px;
+    padding: 0.35rem 0.7rem 0.35rem 0.4rem;
+  }
+}
+
+.xmas-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #B91C1C 0%, #DC2626 60%, #991B1B 100%);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(185, 28, 28, 0.28);
+}
+
+.xmas-welcome-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.xmas-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: #065F46;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.xmas-cta-pill:hover {
+  background: #047857;
+  transform: translateY(-1px);
+}
+
+.xmas-hero-gradient {
+  background: linear-gradient(135deg, #B91C1C 0%, #D97706 48%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+#xmas-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+
+body.xmas-snow-paused #xmas-snow-layer {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.xmas-snowflake {
+  position: absolute;
+  top: -8vh;
+  color: #BAE6FD;
+  text-shadow: 0 1px 4px rgba(59, 130, 246, 0.35), 0 0 8px rgba(255, 255, 255, 0.9);
+  user-select: none;
+  will-change: transform;
+  animation-name: xmasSnowFall, xmasSnowSway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+@keyframes xmasSnowFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes xmasSnowSway {
+  0%, 100% {
+    margin-left: -14px;
+  }
+  50% {
+    margin-left: 14px;
+  }
+}
+
+#xmas-welcome-modal {
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.xmas-modal-card {
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 1.75rem;
+  box-shadow: 0 28px 60px -15px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(220, 38, 38, 0.12);
+  overflow: hidden;
+  animation: xmasCardPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.xmas-modal-ribbon {
+  background: linear-gradient(135deg, #7F1D1D 0%, #B91C1C 45%, #065F46 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes xmasCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snowflake {
+    display: none !important;
+  }
+  .xmas-modal-card {
+    animation: none !important;
+  }
+}
+
+
 

@@ -11,13 +11,13 @@ let currentLightboxImages = [];
 let currentLightboxIndex = 0;
 
 /* T-Shirt Studio Customizer State */
-let currentTshirtColor = { name: 'Pitch Black', hex: '#0F172A' };
+let currentTshirtColor = { name: 'Holly Forest Green', hex: '#064E3B' };
 let currentTshirtSize = 'M';
 let currentTshirtDesign = {
-    title: 'Cyber Ronin',
-    subtitle: 'Tokyo Neo-Streetwear',
-    iconClass: 'fas fa-dragon',
-    iconColor: '#818CF8'
+    title: 'Merry & Bright 2026',
+    subtitle: 'Christmas Limited Edition',
+    iconClass: 'fas fa-gifts',
+    iconColor: '#34D399'
 };
 
 /* Built-in Rich Fallback Showcase Data (Ensures the site always looks rich even before Firestore loads) */
@@ -27,12 +27,12 @@ const DEFAULT_PROJECTS = [
         "type": "web",
         "title": "Incraft — Modern Furniture E-Commerce Platform",
         "description": "High-performance digital luxury sofa storefront with interactive 3D product viewports, smooth micro-animations, and mobile responsive purchasing.",
-        "image": "https://image.thum.io/get/width/1200/crop/800/https://pixelbymaliya-studio.github.io/Inceaft-Sofa/",
+        "image": "incraft-preview.jpg",
         "images": [
-            "https://image.thum.io/get/width/1200/crop/800/https://pixelbymaliya-studio.github.io/Inceaft-Sofa/"
+            "incraft-preview.jpg"
         ],
         "tech": "HTML5, CSS3, JavaScript",
-        "url": "https://pixelbymaliya-studio.github.io/Inceaft-Sofa/"
+        "url": "https://incraftsofalk.vercel.app/"
     },
     {
         "id": "s9wsV5CSJrj3oz9P30jI",
